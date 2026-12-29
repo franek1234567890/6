@@ -520,30 +520,32 @@ textarea.field {
     calc(100% / 6) 7px;
 }
 
+/* Linia pomocnicza między rzędami (rząd 20px + 4px odstępu = 24px). */
 .editor-track--stacked {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
     transparent 21px,
     var(--color-line-soft) 21px,
-    var(--color-line-soft) 22px
+    var(--color-line-soft) 22px,
+    transparent 22px,
+    transparent 24px
   );
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .editor-tile {
-    outline: 1px solid transparent;
-    outline-offset: -1px;
-    transition:
-      filter 0.18s var(--ease-brand),
-      outline-color 0.18s var(--ease-brand),
-      border-color 0.18s var(--ease-brand),
-      background-color 0.18s var(--ease-brand);
+  .editor-window[data-anim="true"] .editor-tile {
+    animation: editor-float 5.6s var(--ease-soft) infinite;
   }
 
-  .editor-tile:hover {
-    filter: brightness(1.16);
-    outline-color: rgba(245, 245, 247, 0.42);
+  @keyframes editor-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -1px, 0);
+    }
   }
 
   .editor-window[data-anim="true"] .editor-playhead {
@@ -565,14 +567,16 @@ textarea.field {
     transform-origin: left top;
   }
 
+  /* Kafelki rosną w poziomie od lewej, bez pionowego przesunięcia —
+     dzięki temu animacja wejścia nie nachodzi na sąsiedni rząd. */
   @keyframes editor-pop {
     0% {
       opacity: 0;
-      transform: translate3d(0, 2px, 0);
+      transform: scaleX(0.94);
     }
     100% {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: scaleX(1);
     }
   }
 
@@ -786,14 +790,41 @@ textarea.field {
 
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .editor-window[data-anim="true"]
-    .editor-timeline-clip[data-active="true"]
-    .editor-tile {
-    border-color: rgba(245, 245, 247, 0.42);
-    background-color: rgba(245, 245, 247, 0.07);
-    outline-color: rgba(245, 245, 247, 0.28);
-  }
+.editor-tile {
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition:
+    filter 0.18s var(--ease-brand),
+    outline-color 0.18s var(--ease-brand),
+    border-color 0.18s var(--ease-brand),
+    background-color 0.18s var(--ease-brand);
+}
+
+.editor-clip-label {
+  transition: color 0.18s var(--ease-brand);
+}
+
+.editor-window[data-anim="true"]
+  .editor-timeline-clip[data-active="true"]
+  .editor-tile {
+  border-color: rgba(245, 245, 247, 0.42);
+  background-color: rgba(245, 245, 247, 0.07);
+  outline-color: rgba(245, 245, 247, 0.28);
+}
+
+/* Hover musi wygrywać także z aktywnym klipem, stąd ten sam poziom specyficzności. */
+.editor-tile:hover,
+.editor-window[data-anim="true"]
+  .editor-timeline-clip:hover
+  .editor-tile {
+  filter: brightness(1.32) saturate(1.12);
+  border-color: rgba(245, 245, 247, 0.62);
+  background-color: rgba(245, 245, 247, 0.16);
+  outline-color: rgba(245, 245, 247, 0.72);
+}
+
+.editor-tile:hover .editor-clip-label {
+  color: var(--color-paper);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────

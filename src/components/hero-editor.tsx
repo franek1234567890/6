@@ -7,6 +7,15 @@ const TIMELINE_SECONDS = 30;
 const FPS = 25;
 const LOOP_MS = 18_000; // slowed from 12s → 18s per loop (30s timeline)
 
+/** Stała geometria ścieżek: rząd 20px + 4px odstępu, więc kafelki nigdy się nie stykają. */
+const ROW_HEIGHT = 20;
+const ROW_GAP = 4;
+const FLOAT_DURATION = 5.6;
+
+function trackHeight(rows: number) {
+  return rows * ROW_HEIGHT + (rows - 1) * ROW_GAP;
+}
+
 type Tone = "video" | "nest" | "graphic" | "audio";
 
 type ClipSpec = {
@@ -136,10 +145,12 @@ function timecode(frames: number) {
   return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frame)}`;
 }
 
-function TimelineClip({ clip, row, rows }: { clip: PositionedClip; row: number; rows: number }) {
+function TimelineClip({ clip, row }: { clip: PositionedClip; row: number }) {
   const tone = clip.tone;
   const left = (clip.start / TIMELINE_SECONDS) * 100;
   const width = ((clip.end - clip.start) / TIMELINE_SECONDS) * 100;
+  // Ujemne opóźnienie ustawia każdy kafelek w innej fazie spokojnego ruchu.
+  const floatDelay = -((clip.start * 0.7 + row * 1.3) % FLOAT_DURATION).toFixed(2);
 
   return (
     <div
@@ -148,14 +159,17 @@ function TimelineClip({ clip, row, rows }: { clip: PositionedClip; row: number; 
       data-clip-end={clip.end}
       className="editor-timeline-clip absolute z-[1]"
       style={{
-        left: `${left}%`,
-        width: `${width}%`,
-        top: `${(row / rows) * 100}%`,
-        height: `${100 / rows}%`,
+        left: `calc(${left}% + 1px)`,
+        width: `calc(${width}% - 2px)`,
+        top: `${row * (ROW_HEIGHT + ROW_GAP)}px`,
+        height: `${ROW_HEIGHT}px`,
       }}
     >
       {tone === "audio" ? (
-        <div className="editor-tile flex h-full items-center gap-px overflow-hidden rounded-[4px] border border-line-soft bg-ink px-1.5">
+        <div
+          className="editor-tile flex h-full items-center gap-px overflow-hidden rounded-[4px] border border-line-soft bg-ink px-1.5"
+          style={{ animationDelay: `${floatDelay}s` }}
+        >
           {WAVE_BARS.map((height, index) => (
             <span
               key={index}
@@ -167,6 +181,7 @@ function TimelineClip({ clip, row, rows }: { clip: PositionedClip; row: number; 
       ) : (
         <div
           className={`editor-tile flex h-full items-center overflow-hidden rounded-[4px] border px-1 ${TONE_CLASSES[tone]}`}
+          style={{ animationDelay: `${floatDelay}s` }}
         >
           <span className="editor-clip-label truncate font-mono text-[10px] leading-none">
             {clip.label}
@@ -190,6 +205,7 @@ export function HeroEditor() {
   const rootRef = useRef<HTMLDivElement>(null);
   const laneRef = useRef<HTMLDivElement>(null);
   const playheadRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -197,6 +213,7 @@ export function HeroEditor() {
     const playhead = playheadRef.current;
     if (!root || !lane || !playhead) return;
 
+    const video = videoRef.current;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const popEvents = Array.from(
@@ -229,8 +246,14 @@ export function HeroEditor() {
     resizeObserver.observe(lane);
 
     let visible = true;
+    const syncVideo = () => {
+      if (!video) return;
+      if (motionQuery.matches || !visible) video.pause();
+      else void video.play().catch(() => {});
+    };
     const visibilityObserver = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
+      syncVideo();
     });
     visibilityObserver.observe(root);
 
@@ -298,6 +321,7 @@ export function HeroEditor() {
       for (const el of fullTimecodes) el.textContent = STATIC_FULL;
       for (const el of shortTimecodes) el.textContent = STATIC_SHORT;
       if (activeClipEl) activeClipEl.textContent = STATIC_ACTIVE;
+      video?.pause();
     };
 
     const startMotion = () => {
@@ -305,6 +329,7 @@ export function HeroEditor() {
       root.dataset.anim = "true";
       started = performance.now();
       raf = requestAnimationFrame(render);
+      syncVideo();
     };
 
     const onMotionChange = (event: MediaQueryListEvent) => {
@@ -319,6 +344,7 @@ export function HeroEditor() {
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);
+      video?.pause();
       delete root.dataset.anim;
       playhead.style.removeProperty("transform");
       for (const event of popEvents) delete event.el.dataset.on;
@@ -391,48 +417,55 @@ export function HeroEditor() {
               </ul>
             </aside>
 
-            {/* Program monitor */}
+            {/* Program monitor — tu leci materiał (ORBITA-3D) */}
             <div className="min-w-0 flex-1">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-ink ring-1 ring-line-soft">
-                <div className="absolute inset-y-0 left-1/3 w-px bg-white/[.05]" />
-                <div className="absolute inset-y-0 left-2/3 w-px bg-white/[.05]" />
-                <div className="absolute inset-x-0 top-1/3 h-px bg-white/[.04]" />
-                <div className="absolute inset-x-0 top-2/3 h-px bg-white/[.04]" />
+              <div className="relative aspect-video overflow-hidden rounded-[4px] bg-ink ring-1 ring-line-soft">
+                <video
+                  ref={videoRef}
+                  src="/works/orbita-3d.mp4"
+                  poster="/works/orbita-3d.jpg"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  tabIndex={-1}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
 
-                <span className="absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-white/25" />
-                <span className="absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-white/25" />
-                <span className="absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-white/25" />
-                <span className="absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-white/25" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[linear-gradient(to_bottom,rgba(5,5,7,0.78),transparent)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(5,5,7,0.88),transparent)]"
+                />
 
-                <div className="absolute inset-x-7 top-3 flex items-center justify-between gap-3 font-mono text-[10px] leading-none">
-                  <span className="flex min-w-0 items-center gap-1.5 text-dim">
+                <span className="absolute left-3 top-3 z-10 h-2.5 w-2.5 border-l border-t border-white/35" />
+                <span className="absolute right-3 top-3 z-10 h-2.5 w-2.5 border-r border-t border-white/35" />
+                <span className="absolute bottom-3 left-3 z-10 h-2.5 w-2.5 border-b border-l border-white/35" />
+                <span className="absolute bottom-3 right-3 z-10 h-2.5 w-2.5 border-b border-r border-white/35" />
+
+                <div className="absolute inset-x-7 top-3 z-10 flex items-center justify-between gap-3 font-mono text-[10px] leading-none">
+                  <span className="flex min-w-0 items-center gap-1.5 text-muted">
                     <span className="shrink-0">Program</span>
-                    <span className="shrink-0 text-line-strong">/</span>
+                    <span className="shrink-0 text-dim">/</span>
                     <span
                       data-active-clip
-                      className="truncate text-muted"
+                      className="truncate text-paper/80"
                     >
                       {STATIC_ACTIVE}
                     </span>
                   </span>
                   <span
                     data-tc-full
-                    className="shrink-0 text-dim tabular-nums"
+                    className="shrink-0 text-muted tabular-nums"
                   >
                     {STATIC_FULL}
                   </span>
                 </div>
 
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span
-                    className="font-mono text-[clamp(3.25rem,7vw,4.75rem)] font-medium leading-none tracking-[-.1em] text-transparent"
-                    style={{ WebkitTextStroke: "1px rgba(245,245,247,.2)" }}
-                  >
-                    F/F
-                  </span>
-                </div>
-
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
+                <div className="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between gap-4">
                   <div>
                     <p className="font-mono text-[10px] text-muted">
                       YOUR VISION.
@@ -443,7 +476,7 @@ export function HeroEditor() {
                   </div>
                   <span
                     data-tc-short
-                    className="font-mono text-[10px] text-dim tabular-nums"
+                    className="font-mono text-[10px] text-muted tabular-nums"
                   >
                     {STATIC_SHORT}
                   </span>
@@ -463,7 +496,7 @@ export function HeroEditor() {
                   <span
                     key={track.label}
                     className="flex items-center"
-                    style={{ height: `${track.rows * 22}px` }}
+                    style={{ height: `${trackHeight(track.rows)}px` }}
                   >
                     {track.label}
                   </span>
@@ -487,10 +520,10 @@ export function HeroEditor() {
                   <div
                     key={track.label}
                     className={`editor-track relative${track.rows > 1 ? " editor-track--stacked" : ""}`}
-                    style={{ height: `${track.rows * 22}px` }}
+                    style={{ height: `${trackHeight(track.rows)}px` }}
                   >
                     {track.clips.map((clip) => (
-                      <TimelineClip key={clip.id} clip={clip} row={clip.row} rows={track.rows} />
+                      <TimelineClip key={clip.id} clip={clip} row={clip.row} />
                     ))}
                     {/* Track target / mask icons */}
                     {TRACK_TARGETS.filter((t) => t.track === track.label).map((t) => (
