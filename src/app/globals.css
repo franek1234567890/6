@@ -535,16 +535,34 @@ textarea.field {
 
 @media (prefers-reduced-motion: no-preference) {
   .editor-window[data-anim="true"] .editor-tile {
-    animation: editor-float 5.6s var(--ease-soft) infinite;
+    animation: editor-float 4.8s var(--ease-soft) infinite;
   }
 
+  /* Kafelki falują: delikatny unos (2px) i rozjaśnienie w rytmie fali. */
   @keyframes editor-float {
     0%,
     100% {
       transform: translate3d(0, 0, 0);
+      opacity: 0.86;
     }
     50% {
-      transform: translate3d(0, -1px, 0);
+      transform: translate3d(0, -2px, 0);
+      opacity: 1;
+    }
+  }
+
+  .editor-window[data-anim="true"] .editor-wave-bar {
+    transform-origin: center;
+    animation: editor-wave 1.8s var(--ease-soft) infinite;
+  }
+
+  @keyframes editor-wave {
+    0%,
+    100% {
+      transform: scaleY(1);
+    }
+    50% {
+      transform: scaleY(0.55);
     }
   }
 
@@ -557,7 +575,7 @@ textarea.field {
   }
 
   .editor-window[data-anim="true"] [data-at][data-on="true"] {
-    animation: editor-pop 0.44s var(--ease-brand) both;
+    animation: editor-pop 0.5s var(--ease-brand) both;
     transform-origin: left center;
   }
 
@@ -572,7 +590,7 @@ textarea.field {
   @keyframes editor-pop {
     0% {
       opacity: 0;
-      transform: scaleX(0.94);
+      transform: scaleX(0.84);
     }
     100% {
       opacity: 1;
@@ -812,11 +830,13 @@ textarea.field {
   outline-color: rgba(245, 245, 247, 0.28);
 }
 
-/* Hover musi wygrywać także z aktywnym klipem, stąd ten sam poziom specyficzności. */
+/* Hover musi wygrywać także z aktywnym klipem, stąd ten sam poziom specyficzności.
+   Animacja kafelka zatrzymuje się pod kursorem, żeby podświetlenie było stabilne. */
 .editor-tile:hover,
 .editor-window[data-anim="true"]
   .editor-timeline-clip:hover
   .editor-tile {
+  animation-play-state: paused;
   filter: brightness(1.32) saturate(1.12);
   border-color: rgba(245, 245, 247, 0.62);
   background-color: rgba(245, 245, 247, 0.16);

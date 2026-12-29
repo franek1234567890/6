@@ -10,7 +10,10 @@ const LOOP_MS = 18_000; // slowed from 12s → 18s per loop (30s timeline)
 /** Stała geometria ścieżek: rząd 20px + 4px odstępu, więc kafelki nigdy się nie stykają. */
 const ROW_HEIGHT = 20;
 const ROW_GAP = 4;
-const FLOAT_DURATION = 5.6;
+/** Fala unosząca kafelki: pełny obieg 4,8 s; amplituda 2px (min. odstęp między rzędami to 2px). */
+const FLOAT_DURATION = 4.8;
+/** Słupki waveformu w klipach audio. */
+const WAVE_DURATION = 1.8;
 
 function trackHeight(rows: number) {
   return rows * ROW_HEIGHT + (rows - 1) * ROW_GAP;
@@ -149,8 +152,12 @@ function TimelineClip({ clip, row }: { clip: PositionedClip; row: number }) {
   const tone = clip.tone;
   const left = (clip.start / TIMELINE_SECONDS) * 100;
   const width = ((clip.end - clip.start) / TIMELINE_SECONDS) * 100;
-  // Ujemne opóźnienie ustawia każdy kafelek w innej fazie spokojnego ruchu.
-  const floatDelay = -((clip.start * 0.7 + row * 1.3) % FLOAT_DURATION).toFixed(2);
+  // Fala: jeden pełny obieg na całą oś czasu (30 s × 0,16 = 4,8 s) + przesunięcie
+  // między rzędami, więc kafelki falują od lewej do prawej zamiast drgać w synchronizacji.
+  const floatDelay = -(
+    ((clip.start / TIMELINE_SECONDS) * FLOAT_DURATION + row * 0.55) %
+    FLOAT_DURATION
+  ).toFixed(2);
 
   return (
     <div
@@ -173,8 +180,11 @@ function TimelineClip({ clip, row }: { clip: PositionedClip; row: number }) {
           {WAVE_BARS.map((height, index) => (
             <span
               key={index}
-              className="min-w-0 flex-1 bg-[rgba(190,182,238,0.52)]"
-              style={{ height: `${height}%` }}
+              className="editor-wave-bar min-w-0 flex-1 bg-[rgba(190,182,238,0.52)]"
+              style={{
+                height: `${height}%`,
+                animationDelay: `${-((index * 0.12 + clip.start * 0.35) % WAVE_DURATION).toFixed(2)}s`,
+              }}
             />
           ))}
         </div>
