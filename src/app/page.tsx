@@ -2,7 +2,7 @@ import { About } from "../components/about";
 import { Contact } from "../components/contact";
 import { Faq } from "../components/faq";
 import { Hero } from "../components/hero";
-import { MarqueeStrip } from "../components/marquee-strip";
+import { InfoStrip } from "../components/info-strip";
 import { Portfolio } from "../components/portfolio";
 import { Process } from "../components/process";
 import { Services } from "../components/services";
@@ -19,7 +19,7 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
-        <MarqueeStrip />
+        <InfoStrip />
         <Portfolio />
         <About />
         <Services />

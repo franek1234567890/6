@@ -8,16 +8,16 @@
 export const site = {
   name: "FRAMES BY FOTEK",
   shortName: "Frames by Fotek",
-  tagline: "MAKE EVERY FRAME MATTER.",
+  tagline: "Make every frame matter",
   /** Adres produkcyjny — używany w metadanych, sitemapie i Open Graph. */
   url: "https://framesbyfotek.pl",
   locale: "pl_PL",
 
   seo: {
-    title: "Frames by Fotek | Video Editing & Content Creation",
+    title: "Frames by Fotek — montaż wideo, Reels i motion design",
     description:
       "Frames by Fotek — montaż wideo, Reels, TikTok, Shorts, motion design i tworzenie contentu dla firm, twórców i marek osobistych.",
-    ogAlt: "Frames by Fotek — MAKE EVERY FRAME MATTER.",
+    ogAlt: "Frames by Fotek — Make every frame matter",
   },
 
   contact: {

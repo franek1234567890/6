@@ -5,7 +5,6 @@ import { about } from "../lib/content/hero";
 import { revealDelay } from "../lib/utils";
 import { ArrowUpRightIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
-import { SpotlightGrid } from "./spotlight-grid";
 
 /**
  * Portret pojawia się automatycznie, gdy w `public/` znajdzie się plik
@@ -35,35 +34,32 @@ function PortraitPlate() {
   if (portrait) {
     return (
       <figure className="relative mx-auto max-w-[22rem] lg:mx-0 lg:max-w-none">
-        <div
-          data-spotlight
-          className="spotlight-card group relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-ink-2"
-        >
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-ink-2">
           <Image
             src={portrait}
             alt="Frames by Fotek — portret"
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-[var(--ease-brand)] group-hover:scale-[1.03]"
+            className="object-cover"
           />
           <span
             aria-hidden="true"
-            className="absolute left-4 top-4 z-10 size-2.5 border-l border-t border-white/50 transition-colors duration-300 group-hover:border-lavender"
+            className="absolute left-4 top-4 z-10 size-2.5 border-l border-t border-white/50"
           />
           <span
             aria-hidden="true"
-            className="absolute right-4 top-4 z-10 size-2.5 border-r border-t border-white/50 transition-colors duration-300 group-hover:border-lavender"
+            className="absolute right-4 top-4 z-10 size-2.5 border-r border-t border-white/50"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-4 left-4 z-10 size-2.5 border-b border-l border-white/50 transition-colors duration-300 group-hover:border-lavender"
+            className="absolute bottom-4 left-4 z-10 size-2.5 border-b border-l border-white/50"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-4 right-4 z-10 size-2.5 border-b border-r border-white/50 transition-colors duration-300 group-hover:border-lavender"
+            className="absolute bottom-4 right-4 z-10 size-2.5 border-b border-r border-white/50"
           />
         </div>
-        <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] text-dim">
+        <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-dim">
           <span>Kadr 01 — portret</span>
           <span className="tabular-nums">F/F</span>
         </figcaption>
@@ -75,23 +71,22 @@ function PortraitPlate() {
     <figure className="relative mx-auto max-w-[22rem] lg:mx-0 lg:max-w-none">
       <div
         aria-hidden="true"
-        data-spotlight
-        className="spotlight-card group relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-ink-2"
+        className="relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-ink-2"
       >
         <div className="absolute inset-y-0 left-1/3 w-px bg-white/[.04]" />
         <div className="absolute inset-y-0 left-2/3 w-px bg-white/[.04]" />
         <div className="absolute inset-x-0 top-1/3 h-px bg-white/[.04]" />
         <div className="absolute inset-x-0 top-2/3 h-px bg-white/[.04]" />
 
-        <span className="absolute left-4 top-4 h-3 w-3 border-l border-t border-white/25 transition-[border-color,translate] duration-300 ease-[var(--ease-brand)] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-lavender" />
-        <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-white/25 transition-[border-color,translate] duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-lavender" />
-        <span className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/25 transition-[border-color,translate] duration-300 ease-[var(--ease-brand)] group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-lavender" />
-        <span className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/25 transition-[border-color,translate] duration-300 ease-[var(--ease-brand)] group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-lavender" />
+        <span className="absolute left-4 top-4 h-3 w-3 border-l border-t border-white/25" />
+        <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-white/25" />
+        <span className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/25" />
+        <span className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/25" />
 
-        <span className="absolute left-8 top-5 font-mono text-[11px] text-dim">
+        <span className="absolute left-8 top-5 font-mono text-xs text-dim">
           FRAMES BY FOTEK
         </span>
-        <span className="absolute right-8 top-5 font-mono text-[11px] text-dim tabular-nums">
+        <span className="absolute right-8 top-5 font-mono text-xs text-dim tabular-nums">
           25 fps
         </span>
 
@@ -104,12 +99,12 @@ function PortraitPlate() {
           </span>
         </span>
 
-        <span className="absolute bottom-5 left-5 flex items-center gap-2.5 font-mono text-[11px] text-muted">
-          <span className="size-1.5 bg-violet-light" />
-          Video editing · Motion · Content
+        <span className="absolute bottom-5 left-5 flex items-center gap-2 font-mono text-xs text-muted">
+          <span className="size-1.5 bg-accent" />
+          Montaż · Motion · Content
         </span>
       </div>
-      <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] text-dim">
+      <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-dim">
         <span>Kadr 01 — znak studia</span>
         <span className="tabular-nums">F/F</span>
       </figcaption>
@@ -133,15 +128,13 @@ export function About() {
         <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28" data-reveal="scale">
-              <SpotlightGrid>
-                <PortraitPlate />
-              </SpotlightGrid>
+              <PortraitPlate />
             </div>
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
             <p
-              className="max-w-[40ch] text-xl leading-[1.5] tracking-[-.015em] text-paper sm:text-2xl"
+              className="max-w-[40ch] text-xl leading-[1.5] text-paper sm:text-2xl"
               data-reveal
             >
               {lead}
@@ -153,7 +146,7 @@ export function About() {
                   key={paragraph}
                   className="max-w-[56ch] text-base leading-relaxed text-muted"
                   data-reveal
-                  style={revealDelay(80 + index * 70)}
+                  style={revealDelay(80 + index * 60)}
                 >
                   {paragraph}
                 </p>
@@ -168,7 +161,7 @@ export function About() {
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="h-8 w-px bg-violet-light"
+                  className="h-8 w-px bg-accent"
                 />
                 <div>
                   <p className="text-sm font-medium text-paper">
@@ -185,7 +178,7 @@ export function About() {
                 className="link-line group inline-flex items-center gap-2 text-sm text-paper"
               >
                 Premiere Pro · After Effects
-                <ArrowUpRightIcon className="size-3.5 text-lavender transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRightIcon className="size-4 text-muted" />
               </a>
             </div>
 

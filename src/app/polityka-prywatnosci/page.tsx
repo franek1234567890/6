@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRightIcon } from "../../components/icons";
+import { ArrowRightIcon } from "../../components/icons";
 
 export const metadata: Metadata = {
   title: "Polityka prywatności",
@@ -71,10 +71,8 @@ export default function PrivacyPolicyPage() {
               aria-hidden="true"
               className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line"
             >
-              <span className="font-mono text-[10px] text-paper">
-                F/F
-              </span>
-              <span className="absolute -right-px -top-px size-1 bg-violet-light" />
+              <span className="font-mono text-[11px] text-paper">F/F</span>
+              <span className="absolute -right-px -top-px size-1 bg-accent" />
             </span>
             <span className="text-[13px] font-medium tracking-[.02em] text-paper">
               FRAMES <span className="text-dim">BY</span> FOTEK
@@ -86,7 +84,7 @@ export default function PrivacyPolicyPage() {
             className="link-line inline-flex items-center gap-2 text-sm text-muted"
           >
             Wróć na stronę
-            <ArrowUpRightIcon className="size-3.5" />
+            <ArrowRightIcon className="size-4" />
           </Link>
         </div>
       </header>
@@ -115,8 +113,8 @@ export default function PrivacyPolicyPage() {
           <div className="mt-12 space-y-10">
             {sections.map((section, index) => (
               <section key={section.title}>
-                <h2 className="flex items-baseline gap-4 border-t border-line pt-5 text-lg font-medium tracking-[-.02em] text-paper">
-                  <span className="font-mono text-[11px] text-dim tabular-nums">
+                <h2 className="flex items-baseline gap-4 border-t border-line pt-5 text-lg font-medium text-paper">
+                  <span className="w-9 shrink-0 font-mono text-xs text-dim tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {section.title}
@@ -124,7 +122,7 @@ export default function PrivacyPolicyPage() {
                 {section.body.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="mt-3 max-w-[64ch] pl-8 text-sm leading-relaxed text-muted"
+                    className="mt-3 max-w-[64ch] pl-[52px] text-sm leading-relaxed text-muted"
                   >
                     {paragraph}
                   </p>
@@ -133,7 +131,7 @@ export default function PrivacyPolicyPage() {
             ))}
           </div>
 
-          <p className="mt-12 border-t border-line pt-6 font-mono text-[11px] text-dim">
+          <p className="mt-12 border-t border-line pt-6 font-mono text-xs text-dim">
             Ostatnia aktualizacja: grudzień 2026
           </p>
         </div>

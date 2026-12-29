@@ -15,7 +15,7 @@
 export const workCategories = [
   "Reels",
   "Shorts",
-  "Video editing",
+  "Montaż wideo",
   "Motion design",
   "Social media",
 ] as const;

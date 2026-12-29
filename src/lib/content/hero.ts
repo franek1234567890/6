@@ -1,18 +1,15 @@
 export const hero = {
-  eyebrow: "Video editing & creative content",
+  eyebrow: "Montaż wideo i motion design",
   lines: [
+    [{ text: "MONTAŻ WIDEO", accent: false }],
     [
-      { text: "MAKE EVERY", accent: false },
-    ],
-    [
-      { text: "FRAME", accent: true },
-      { text: " MATTER.", accent: false },
+      { text: "KTÓRY MA ", accent: false },
+      { text: "RYTM", accent: true },
     ],
   ],
-  alt: "YOUR VISION. MY EDIT.",
-  lead: "Tworzę dynamiczne i dopracowane materiały wideo, które przyciągają uwagę, opowiadają historie i pomagają markom wyróżnić się w mediach społecznościowych.",
-  primaryCta: { label: "Explore My Work", href: "#portfolio" },
-  secondaryCta: { label: "Let's Work Together", href: "#kontakt" },
+  lead: "Krótkie i długie formy do social mediów: Reels, TikTok, Shorts i dłuższe filmy. Cięcie, rytm, dźwięk, kolor i motion design w Premiere Pro i After Effects.",
+  primaryCta: { label: "Opisz projekt", href: "#kontakt" },
+  secondaryCta: { label: "Zobacz realizacje", href: "#portfolio" },
   facts: [
     { label: "Narzędzia", value: "Premiere Pro · After Effects" },
     { label: "Zasięg", value: "Zdalnie — cała Polska" },
@@ -20,21 +17,22 @@ export const hero = {
   ],
 } as const;
 
-export const marqueeItems = [
-  "VIDEO EDITING",
-  "MOTION DESIGN",
-  "REELS & SHORTS",
-  "CREATIVE CONTENT",
-  "VISUAL STORYTELLING",
+export const infoStripItems = [
+  "Montaż wideo",
+  "Motion design",
+  "Reels i Shorts",
+  "Napisy i animacje",
+  "Korekcja kolorów",
+  "Dźwięk i rytm",
 ] as const;
 
 export const about = {
-  label: "Behind the frame",
-  title: "More than just editing.",
+  label: "Za kadrem",
+  title: "Wideo do social mediów",
   paragraphs: [
     "Zajmuję się montażem wideo i tworzeniem materiałów do mediów społecznościowych. Interesuje mnie kreatywna strona obrazu, dynamika montażu oraz detale, które sprawiają, że zwykły materiał staje się ciekawą historią.",
     "Swoje umiejętności rozwijam poprzez własne projekty i realizacje dla znajomych. Pracuję w Adobe Premiere Pro i After Effects, stale ucząc się nowych technik montażu, animacji i motion designu.",
-    "Chcę pomagać firmom, twórcom i markom osobistym w tworzeniu estetycznego i angażującego contentu.",
+    "Chcę tworzyć wideo dla firm, twórców i marek osobistych — dopracowane obrazem, rytmem i dźwiękiem.",
   ],
   signature: "Fotek",
   signatureNote: "FRAMES BY FOTEK",
@@ -46,54 +44,54 @@ export const about = {
 } as const;
 
 export const worksCopy = {
-  label: "Selected works",
-  title: "A selection of my work.",
+  label: "Portfolio",
+  title: "Wybrane realizacje",
   description:
     "Każdy projekt to inne wyzwanie, pomysł i historia. Zobacz wybrane realizacje montażu i tworzenia materiałów wideo.",
-  emptyLabel: "Portfolio — wkrótce",
-  emptyTitle: "Pierwsze realizacje pojawią się tutaj.",
+  emptyLabel: "W przygotowaniu",
+  emptyTitle: "Pierwsze realizacje pojawią się tutaj",
   emptyText:
     "Pracuję nad pierwszymi projektami, które trafią do tego miejsca. Jeśli chcesz zobaczyć materiały, które mogę pokazać już teraz — napisz do mnie.",
   emptyCta: "Napisz do mnie",
-  emptyMeta: "Formaty: Reels, Shorts, video editing, motion design, social media",
+  emptyMeta: "Formaty: Reels, Shorts, dłuższe formy, motion design",
 } as const;
 
 export const servicesCopy = {
-  label: "What I do",
-  title: "Turning ideas into visuals.",
+  label: "Usługi",
+  title: "Montaż, motion i content",
   description:
     "Od pojedynczej rolki po dłuższą formę i oprawę motion. Zakres każdego projektu dopasowuję do celu i platformy.",
 } as const;
 
 export const audiencesCopy = {
-  label: "Who I work with",
-  title: "Creative content for ambitious people.",
+  label: "Dla kogo",
+  title: "Dla firm, twórców i marek osobistych",
   description:
     "Niezależnie od tego, czy prowadzisz lokalną firmę, kanał w internecie, klub sportowy czy markę osobistą — liczy się pomysł i dopracowany obraz.",
 } as const;
 
 export const processCopy = {
-  label: "Process",
-  title: "From idea to final frame.",
+  label: "Proces",
+  title: "Od pomysłu do gotowego wideo",
   description:
     "Pięć prostych kroków. Wiesz, na jakim etapie jest projekt i co dzieje się dalej.",
 } as const;
 
 export const toolsCopy = {
-  label: "Software",
-  title: "Tools behind the frames.",
+  label: "Narzędzia",
+  title: "W czym pracuję",
   description:
     "Dwa programy, w których powstaje materiał — od pierwszego cięcia po ostatnią klatkę.",
 } as const;
 
 export const testimonialsCopy = {
-  label: "Client feedback",
-  title: "What people say.",
+  label: "Opinie",
+  title: "Co mówią klienci",
 } as const;
 
 export const faqCopy = {
   label: "FAQ",
-  title: "Pytania i odpowiedzi.",
+  title: "Pytania i odpowiedzi",
   description:
     "Krótko i konkretnie. Jeśli nie znajdziesz tu swojej odpowiedzi — napisz, chętnie wyjaśnię.",
   asideTitle: "Masz inne pytanie?",
@@ -103,12 +101,11 @@ export const faqCopy = {
 } as const;
 
 export const contactCopy = {
-  label: "Contact",
-  display: "LET'S CREATE SOMETHING.",
-  title: "Have a project in mind?",
+  label: "Kontakt",
+  title: "Masz pomysł na projekt?",
   description:
-    "Masz pomysł na film, rolkę lub większy projekt? Napisz do mnie. Wspólnie ustalimy, jak możemy zamienić Twoją wizję w gotowy materiał.",
-  primaryCta: "Let's Talk",
+    "Film, rolka, dłuższa forma albo stała współpraca? Napisz do mnie — ustalimy zakres, termin i kolejny krok.",
+  primaryCta: "Napisz do mnie",
   formTitle: "Opisz projekt",
   formNote:
     "Wysyłając formularz, zgadzasz się na kontakt w sprawie projektu. Bez newslettera.",
@@ -116,6 +113,6 @@ export const contactCopy = {
   servicesPlaceholder: "Wybierz usługę",
   servicesOther: "Inne / nie wiem",
   messageLabel: "Wiadomość",
-  messagePlaceholder: "Opisz pomysł, cel i termin. Im więcej konkretów, tym lepiej.",
-  submit: "Send Message",
+  messagePlaceholder: "Pomysł, format, termin",
+  submit: "Wyślij wiadomość",
 } as const;

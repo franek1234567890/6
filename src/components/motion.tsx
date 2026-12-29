@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const REVEAL_DURATION = 900;
+const REVEAL_DURATION = 550;
 const REVEAL_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function readDelay(styles: CSSStyleDeclaration) {
@@ -29,7 +29,7 @@ function animateReveal(element: HTMLElement) {
   } else if (variant === "scale") {
     from = { opacity: 0, transform: "scale(0.98)" };
   } else {
-    from = { opacity: 0, transform: "translate3d(0, 24px, 0)" };
+    from = { opacity: 0, transform: "translate3d(0, 12px, 0)" };
   }
 
   const animation = element.animate([from, { opacity: 1, transform: "none" }], {
@@ -162,7 +162,7 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[80] h-[2px] origin-left scale-x-0 bg-violet-light will-change-transform"
+      className="fixed inset-x-0 top-0 z-[80] h-[2px] origin-left scale-x-0 bg-accent will-change-transform"
     />
   );
 }

@@ -41,7 +41,7 @@ export default function OpengraphImage() {
                 border: "1px solid #3A3A44",
                 borderRadius: 4,
                 fontSize: 15,
-                letterSpacing: "-0.05em",
+                letterSpacing: "-0.04em",
               }}
             >
               F/F
@@ -50,7 +50,7 @@ export default function OpengraphImage() {
               style={{
                 display: "flex",
                 fontSize: 18,
-                letterSpacing: "0.1em",
+                letterSpacing: "0.02em",
                 fontWeight: 600,
               }}
             >
@@ -61,12 +61,11 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 13,
-              letterSpacing: "0.09em",
+              fontSize: 16,
               color: "#A1A1AA",
             }}
           >
-            VIDEO EDITING & CREATIVE CONTENT
+            Montaż wideo i motion design
           </div>
         </div>
 
@@ -78,12 +77,14 @@ export default function OpengraphImage() {
               flexDirection: "column",
               fontSize: 92,
               fontWeight: 600,
-              letterSpacing: "-0.055em",
+              letterSpacing: "-0.04em",
               lineHeight: 1,
             }}
           >
-            <div style={{ display: "flex" }}>MAKE EVERY</div>
-            <div style={{ display: "flex" }}>FRAME MATTER.</div>
+            <div style={{ display: "flex" }}>MONTAŻ WIDEO</div>
+            <div style={{ display: "flex" }}>
+              KTÓRY MA&nbsp;<span style={{ color: "#A78BFA" }}>RYTM</span>
+            </div>
           </div>
         </div>
 
@@ -100,7 +101,7 @@ export default function OpengraphImage() {
         >
           <div style={{ display: "flex" }}>{domain}</div>
           <div style={{ display: "flex" }}>
-            Reels · Shorts · Video editing · Motion design
+            Reels · Shorts · Montaż wideo · Motion design
           </div>
         </div>
       </div>

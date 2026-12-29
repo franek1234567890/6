@@ -193,7 +193,7 @@ function TimelineClip({ clip, row }: { clip: PositionedClip; row: number }) {
           className={`editor-tile flex h-full items-center overflow-hidden rounded-[4px] border px-1 ${TONE_CLASSES[tone]}`}
           style={{ animationDelay: `${floatDelay}s` }}
         >
-          <span className="editor-clip-label truncate font-mono text-[10px] leading-none">
+          <span className="editor-clip-label truncate font-mono text-[11px] leading-none">
             {clip.label}
           </span>
         </div>
@@ -372,7 +372,7 @@ export function HeroEditor() {
         {/* Pasek projektu + obszary robocze */}
         <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-[22px] shrink-0 place-items-center rounded-[4px] border border-[rgba(167,139,250,0.32)] bg-[rgba(139,92,246,0.16)] font-mono text-[10px] font-medium leading-none text-lavender">
+            <span className="grid size-[22px] shrink-0 place-items-center rounded-[4px] border border-[rgba(167,139,250,0.32)] bg-[rgba(167,139,250,0.16)] font-mono text-[11px] font-medium leading-none text-accent">
               Pr
             </span>
             <span className="truncate font-mono text-[11px] text-paper">
@@ -380,7 +380,7 @@ export function HeroEditor() {
             </span>
           </div>
 
-          <div className="editor-tabs shrink-0 font-mono text-[10px] leading-none">
+          <div className="editor-tabs shrink-0 font-mono text-[11px] leading-none">
             {["Import", "Edit", "Color", "Effects", "Graphics"].map((tab) => (
               <span
                 key={tab}
@@ -404,13 +404,13 @@ export function HeroEditor() {
           <div className="flex gap-3">
             {/* Panel Project (szersze okno) */}
             <aside className="editor-project w-[126px] shrink-0 flex-col border-r border-line pr-3">
-              <p className="flex items-center justify-between font-mono text-[10px] leading-none text-muted">
+              <p className="flex items-center justify-between font-mono text-[11px] leading-none text-muted">
                 Project
                 <span className="text-dim">07</span>
               </p>
-              <ul className="mt-2 space-y-0.5 font-mono text-[10px] leading-none">
+              <ul className="mt-2 space-y-0.5 font-mono text-[11px] leading-none">
                 <li className="-mx-1.5 flex items-center gap-1.5 rounded-[3px] bg-surface px-1.5 py-1.5 text-paper">
-                  <span className="size-1.5 shrink-0 rounded-[1px] bg-violet-light" />
+                  <span className="size-1.5 shrink-0 rounded-[1px] bg-accent" />
                   <span className="truncate">SEKWENCJA_01</span>
                 </li>
                 {PROJECT_ITEMS.map((item) => (
@@ -427,7 +427,7 @@ export function HeroEditor() {
               </ul>
             </aside>
 
-            {/* Program monitor — tu leci materiał (ORBITA-3D) */}
+            {/* Program monitor — tu leci materiał (ORBITA, fioletowy wariant) */}
             <div className="min-w-0 flex-1">
               <div className="relative aspect-video overflow-hidden rounded-[4px] bg-ink ring-1 ring-line-soft">
                 <video
@@ -456,7 +456,7 @@ export function HeroEditor() {
                 <span className="absolute bottom-3 left-3 z-10 h-2.5 w-2.5 border-b border-l border-white/35" />
                 <span className="absolute bottom-3 right-3 z-10 h-2.5 w-2.5 border-b border-r border-white/35" />
 
-                <div className="absolute inset-x-7 top-3 z-10 flex items-center justify-between gap-3 font-mono text-[10px] leading-none">
+                <div className="absolute inset-x-7 top-3 z-10 flex items-center justify-between gap-3 font-mono text-[11px] leading-none">
                   <span className="flex min-w-0 items-center gap-1.5 text-muted">
                     <span className="shrink-0">Program</span>
                     <span className="shrink-0 text-dim">/</span>
@@ -477,16 +477,16 @@ export function HeroEditor() {
 
                 <div className="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[10px] text-muted">
-                      YOUR VISION.
+                    <p className="font-mono text-[11px] text-muted">
+                      TWÓJ POMYSŁ
                     </p>
-                    <p className="mt-1 text-lg font-medium tracking-[-.03em] text-paper sm:text-xl">
-                      MY EDIT<span className="text-violet-light">.</span>
+                    <p className="mt-1 text-lg font-medium text-paper sm:text-xl">
+                      MÓJ MONTAŻ
                     </p>
                   </div>
                   <span
                     data-tc-short
-                    className="font-mono text-[10px] text-muted tabular-nums"
+                    className="font-mono text-[11px] text-muted tabular-nums"
                   >
                     {STATIC_SHORT}
                   </span>
@@ -499,7 +499,7 @@ export function HeroEditor() {
         {/* Oś czasu */}
         <div className="border-t border-line px-3 pb-3 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
           <div className="flex gap-2">
-            <div className="flex w-5 shrink-0 flex-col font-mono text-[10px] leading-none text-dim tabular-nums">
+            <div className="flex w-5 shrink-0 flex-col font-mono text-[11px] leading-none text-dim tabular-nums">
               <span className="h-5" />
               <div className="mt-1 space-y-1">
                 {TRACKS.map((track) => (
@@ -515,7 +515,7 @@ export function HeroEditor() {
             </div>
 
             <div ref={laneRef} className="relative min-w-0 flex-1">
-              <div className="editor-ruler flex h-5 items-start justify-between font-mono text-[10px] leading-none text-dim tabular-nums">
+              <div className="editor-ruler flex h-5 items-start justify-between font-mono text-[11px] leading-none text-dim tabular-nums">
                 <span>00:00</span>
                 <span className="hidden sm:inline">00:05</span>
                 <span>00:10</span>
@@ -569,8 +569,8 @@ export function HeroEditor() {
                 ref={playheadRef}
                 className="editor-playhead pointer-events-none absolute inset-y-0 z-30 w-px"
               >
-                <span className="absolute inset-y-0 left-0 w-px bg-violet-light" />
-                <span className="absolute -left-[4px] top-0 h-[11px] w-[9px] rounded-[2px] bg-violet-light" />
+                <span className="absolute inset-y-0 left-0 w-px bg-accent" />
+                <span className="absolute -left-[4px] top-0 h-[11px] w-[9px] rounded-[2px] bg-accent" />
               </div>
             </div>
           </div>

@@ -4,7 +4,6 @@ import Script from "next/script";
 import "./globals.css";
 import { MotionProvider, ScrollProgress } from "../components/motion";
 import { BackToTop } from "../components/back-to-top";
-import { CursorFollower } from "../components/cursor-follower";
 import { SmoothScroll } from "../components/smooth-scroll";
 import { site } from "../lib/site";
 
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Frames by Fotek" }],
   creator: "Frames by Fotek",
   publisher: "Frames by Fotek",
-  category: "video editing",
+  category: "montaż wideo",
   keywords: [
     "montaż wideo",
     "Reels",
@@ -96,7 +95,6 @@ export default function RootLayout({
         <MotionProvider />
         <SmoothScroll />
         <ScrollProgress />
-        <CursorFollower />
 
         {children}
 

@@ -9,10 +9,10 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,660px)_minmax(0,1fr)]">
           <div className="min-w-0 lg:col-span-7 xl:col-span-1">
             <p
-              className="hero-fade flex items-center gap-2.5 font-mono text-[11px] tracking-[.02em] text-muted"
+              className="hero-fade label flex items-center gap-2"
               style={{ animationDelay: "0.05s" }}
             >
-              <span aria-hidden="true" className="size-1.5 bg-violet-light" />
+              <span aria-hidden="true" className="size-1.5 shrink-0 bg-accent" />
               {hero.eyebrow}
             </p>
 
@@ -26,7 +26,7 @@ export function Hero() {
                     {line.map((part) => (
                       <span
                         key={part.text}
-                        className={part.accent ? "text-violet-light" : undefined}
+                        className={part.accent ? "text-accent" : undefined}
                       >
                         {part.text}
                       </span>

@@ -19,9 +19,8 @@ import {
   PlayIcon,
 } from "./icons";
 import { SectionHeading } from "./section-heading";
-import { SpotlightGrid } from "./spotlight-grid";
 
-const ALL = "All" as const;
+const ALL = "Wszystkie" as const;
 type Filter = typeof ALL | WorkCategory;
 
 /** Pliki wideo odtwarzamy natywnie, resztę (YouTube/Vimeo) przez iframe. */
@@ -62,16 +61,15 @@ function WorkCard({
     <li
       className={cn(featured ? "sm:col-span-2" : "sm:col-span-1")}
       data-reveal
-      style={revealDelay(index * 70)}
+      style={revealDelay(Math.min(index, 5) * 60)}
     >
-      <article className="group relative">
+      <article>
         <button
           type="button"
           onClick={() => onOpen(work)}
           aria-label={`Otwórz projekt: ${work.title}`}
-          data-spotlight
           className={cn(
-            "spotlight-card relative block w-full overflow-hidden rounded-[10px] border border-line bg-ink-2 text-left transition-colors duration-300 hover:border-line-strong",
+            "group relative block w-full overflow-hidden rounded-[10px] border border-line bg-ink-2 text-left transition-colors duration-200 hover:border-line-strong",
             featured ? "aspect-[16/10]" : "aspect-[4/5]",
           )}
         >
@@ -84,50 +82,45 @@ function WorkCard({
                 ? "(min-width: 1024px) 66vw, 100vw"
                 : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             }
-            className="object-cover transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.045]"
+            className="object-cover"
           />
 
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95"
+            className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/10 to-transparent"
           />
 
           <span
             aria-hidden="true"
-            className="absolute left-4 top-4 font-mono text-[11px] text-paper/80 tabular-nums"
+            className="absolute left-4 top-4 font-mono text-xs text-paper/80 tabular-nums"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
 
           <span
             aria-hidden="true"
-            className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-[4px] bg-ink/70 px-2 py-1 font-mono text-[11px] text-paper transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5"
+            className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-[4px] bg-ink/70 px-2 py-1 font-mono text-xs text-paper"
           >
-            <PlayIcon className="size-2.5 text-paper" />
+            <PlayIcon className="size-3 text-paper" />
             {work.video ? "Odtwórz" : "Zobacz"}
           </span>
 
           <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
             <span className="min-w-0">
-              <span className="block font-mono text-[11px] text-muted">
+              <span className="block font-mono text-xs text-muted">
                 {work.category}
               </span>
-              <span className="mt-1.5 block truncate text-lg font-medium tracking-[-.02em] text-paper transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 sm:text-xl">
+              <span className="mt-1.5 block truncate text-lg font-medium text-paper sm:text-xl">
                 {work.title}
               </span>
             </span>
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-ink/70 text-paper transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
+              className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-ink/70 text-paper transition-colors duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
             >
-              <ArrowUpRightIcon className="size-4 transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRightIcon className="size-4" />
             </span>
           </span>
-
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-violet-light transition-transform duration-500 ease-[var(--ease-brand)] group-hover:scale-x-100"
-          />
         </button>
       </article>
     </li>
@@ -172,10 +165,8 @@ function WorkDialog({
         <div className="flex flex-col">
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
             <div className="min-w-0">
-              <p className="font-mono text-[11px] text-muted">
-                {work.category}
-              </p>
-              <h3 className="mt-1 text-lg font-medium tracking-[-.02em] text-paper sm:text-xl">
+              <p className="font-mono text-xs text-muted">{work.category}</p>
+              <h3 className="mt-1 text-lg font-medium text-paper sm:text-xl">
                 {work.title}
               </h3>
             </div>
@@ -183,7 +174,7 @@ function WorkDialog({
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Zamknij podgląd projektu"
-              className="grid size-10 shrink-0 place-items-center rounded-[8px] border border-line text-paper transition-colors hover:border-line-strong hover:bg-surface"
+              className="grid size-10 shrink-0 place-items-center rounded-[8px] border border-line text-paper transition-colors duration-200 hover:border-line-strong hover:bg-surface"
             >
               <CloseIcon className="size-4" />
             </button>
@@ -256,7 +247,7 @@ function WorkDialog({
                   className="btn btn-outline btn-sm mt-auto w-fit"
                 >
                   Zobacz publikację
-                  <ExternalLinkIcon className="size-3.5" />
+                  <ExternalLinkIcon className="size-4" />
                 </a>
               ) : null}
             </div>
@@ -268,22 +259,19 @@ function WorkDialog({
 }
 
 /**
- * Pusty stan portfolio: zamiast wymyślać projekty, pokazujemy pas filmu
- * z podpisami klatek, które zostaną tu dodane.
+ * Pusty stan portfolio: pas czterech pustych klatek w miejscu, w którym
+ * pojawią się pierwsze realizacje. Bez udawania projektów i bez postępu.
  */
 function EmptyPortfolio() {
-  const frames = ["FRAME 01", "FRAME 02", "FRAME 03", "FRAME 04"];
-
   return (
     <div
-      data-spotlight
-      className="spotlight-card group relative mt-12 overflow-hidden rounded-[14px] border border-line bg-ink-2 sm:mt-16"
+      className="mt-10 overflow-hidden rounded-[14px] border border-line bg-ink-2 p-6 sm:mt-14 sm:p-8"
       data-reveal
     >
-      <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_.85fr] lg:items-center lg:gap-14 lg:p-14">
+      <div className="grid gap-8 lg:grid-cols-[1fr_.85fr] lg:items-center lg:gap-12">
         <div className="min-w-0">
-          <p className="flex items-center gap-2.5 font-mono text-[11px] text-muted">
-            <span aria-hidden="true" className="size-1.5 bg-violet-light" />
+          <p className="label flex items-center gap-2">
+            <span aria-hidden="true" className="size-1.5 bg-accent" />
             {worksCopy.emptyLabel}
           </p>
           <h3 className="display mt-5 max-w-[16ch] text-[clamp(1.9rem,4vw,3rem)]">
@@ -296,53 +284,26 @@ function EmptyPortfolio() {
             {worksCopy.emptyCta}
             <ArrowRightIcon className="btn-arrow size-4" />
           </a>
-          <p className="mt-8 font-mono text-[11px] leading-relaxed text-dim">
+          <p className="mt-8 font-mono text-xs leading-relaxed text-dim">
             {worksCopy.emptyMeta}
           </p>
         </div>
 
-        <div aria-hidden="true" className="relative min-w-0">
-          <div className="overflow-hidden rounded-[8px] border border-line-soft bg-ink">
-            <div className="flex items-center gap-1.5 border-b border-line-soft px-4 py-3">
-              {Array.from({ length: 14 }).map((_, index) => (
-                <span
-                  key={index}
-                  className="h-1.5 w-3 shrink-0 rounded-[1px] bg-white/[.08]"
-                />
-              ))}
-            </div>
-
-            <div className="flex gap-3 px-4 py-5">
-              {frames.map((frame, index) => (
-                <div
-                  key={frame}
-                  className="relative aspect-[3/4] min-w-0 flex-1 overflow-hidden rounded-[4px] border border-line bg-ink transition-transform duration-500 ease-[var(--ease-brand)] group-hover:-translate-y-1"
-                  style={{
-                    opacity: 1 - index * 0.16,
-                    transitionDelay: `${index * 45}ms`,
-                  }}
-                >
-                  <span className="absolute left-2 top-2 font-mono text-[11px] text-dim tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="absolute bottom-2 left-2 h-3 w-px bg-line-strong" />
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between border-t border-line-soft px-4 py-3 font-mono text-[11px] text-dim tabular-nums">
-              <span>00:00:00:00</span>
-              <span className="flex items-center gap-2 whitespace-nowrap">
-                <span className="h-1 w-20 overflow-hidden rounded-full bg-line">
-                  <span className="block h-full w-1/3 bg-violet-light/70" />
+        <div aria-hidden="true" className="min-w-0">
+          <div className="grid grid-cols-4 gap-3">
+            {[1, 2, 3, 4].map((number) => (
+              <div
+                key={number}
+                className="relative aspect-[3/4] overflow-hidden rounded-[6px] border border-dashed border-line-strong/70 bg-ink"
+              >
+                <span className="absolute left-2 top-2 font-mono text-xs text-dim tabular-nums">
+                  {String(number).padStart(2, "0")}
                 </span>
-                25 fps
-              </span>
-            </div>
+              </div>
+            ))}
           </div>
-          <p className="mt-3 flex items-center justify-between font-mono text-[11px] text-dim">
-            <span>Nadchodzące realizacje</span>
-            <span className="tabular-nums">00 / 00</span>
+          <p className="mt-3 font-mono text-xs text-dim">
+            Nadchodzące realizacje
           </p>
         </div>
       </div>
@@ -400,27 +361,25 @@ export function Portfolio() {
                   </button>
                 );
               })}
-              <span className="ml-auto hidden font-mono text-[11px] text-dim tabular-nums sm:inline">
+              <span className="ml-auto hidden font-mono text-xs text-dim tabular-nums sm:inline">
                 {String(visible.length).padStart(2, "0")} /{" "}
                 {String(works.length).padStart(2, "0")}
               </span>
             </div>
 
-            <SpotlightGrid>
-              <ul
-                className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
-                aria-live="polite"
-              >
-                {visible.map((work, index) => (
-                  <WorkCard
-                    key={work.id}
-                    work={work}
-                    index={index}
-                    onOpen={setSelected}
-                  />
-                ))}
-              </ul>
-            </SpotlightGrid>
+            <ul
+              className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+              aria-live="polite"
+            >
+              {visible.map((work, index) => (
+                <WorkCard
+                  key={work.id}
+                  work={work}
+                  index={index}
+                  onOpen={setSelected}
+                />
+              ))}
+            </ul>
 
             {visible.length === 0 ? (
               <p className="mt-10 rounded-[10px] border border-dashed border-line p-8 text-center text-sm text-muted">
@@ -431,9 +390,7 @@ export function Portfolio() {
             <WorkDialog work={selected} onClose={() => setSelected(null)} />
           </>
         ) : (
-          <SpotlightGrid>
-            <EmptyPortfolio />
-          </SpotlightGrid>
+          <EmptyPortfolio />
         )}
       </div>
     </section>

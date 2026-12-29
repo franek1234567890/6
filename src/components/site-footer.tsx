@@ -21,12 +21,12 @@ function FooterNav({
   return (
     <nav aria-label={`Stopka — ${title}`}>
       <p className="label text-dim">{title}</p>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-4 space-y-2">
         {links.map((link) => (
           <li key={`${title}-${link.href}`}>
             <a
               href={link.href}
-              className="inline-block text-sm text-muted transition-[color,translate] duration-300 ease-[var(--ease-brand)] hover:translate-x-0.5 hover:text-paper"
+              className="text-sm text-muted transition-colors duration-200 hover:text-paper"
             >
               {link.label}
             </a>
@@ -53,12 +53,10 @@ export function SiteFooter() {
             >
               <span
                 aria-hidden="true"
-                className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line transition-colors duration-300 group-hover:border-line-strong"
+                className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line transition-colors duration-200 group-hover:border-line-strong"
               >
-                <span className="font-mono text-[10px] text-paper">
-                  F/F
-                </span>
-                <span className="absolute -right-px -top-px size-1 bg-violet-light" />
+                <span className="font-mono text-[11px] text-paper">F/F</span>
+                <span className="absolute -right-px -top-px size-1 bg-accent" />
               </span>
               <span className="text-[13px] font-medium tracking-[.02em] text-paper">
                 FRAMES <span className="text-dim">BY</span> FOTEK
@@ -85,14 +83,14 @@ export function SiteFooter() {
 
           <div className="lg:col-span-3">
             <p className="label text-dim">Kontakt</p>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-2">
               {hasEmail ? (
                 <li>
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="group inline-flex items-center gap-2 break-all text-sm text-paper transition-colors hover:text-lavender"
+                    className="inline-flex items-center gap-2 break-all text-sm text-muted transition-colors duration-200 hover:text-paper"
                   >
-                    <MailIcon className="size-4 shrink-0 text-lavender transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:scale-110" />
+                    <MailIcon className="size-4 shrink-0" />
                     {site.contact.email}
                   </a>
                 </li>
@@ -104,9 +102,9 @@ export function SiteFooter() {
                     href={site.contact.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-2 break-all text-sm text-paper transition-colors hover:text-lavender"
+                    className="inline-flex items-center gap-2 break-all text-sm text-muted transition-colors duration-200 hover:text-paper"
                   >
-                    <InstagramIcon className="size-4 shrink-0 text-lavender transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:scale-110" />
+                    <InstagramIcon className="size-4 shrink-0" />
                     {site.contact.instagramHandle}
                   </a>
                 </li>
@@ -115,14 +113,14 @@ export function SiteFooter() {
               <li>
                 <a
                   href="#kontakt"
-                  className="group inline-flex items-center gap-2 text-sm text-paper transition-colors hover:text-lavender"
+                  className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-paper"
                 >
-                  <ArrowUpRightIcon className="size-4 shrink-0 text-lavender transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRightIcon className="size-4 shrink-0" />
                   Formularz kontaktowy
                 </a>
               </li>
 
-              <li className="pt-1 text-sm leading-relaxed text-muted">
+              <li className="text-sm leading-relaxed text-muted">
                 {site.contact.location}
               </li>
             </ul>
@@ -132,27 +130,25 @@ export function SiteFooter() {
         <a
           href="#start"
           aria-label="FRAMES BY FOTEK — wróć na początek strony"
-          className="footer-wordmark mt-14 block overflow-hidden whitespace-nowrap text-[clamp(1.65rem,9.5vw,9rem)] font-medium leading-[.85] tracking-[-.055em]"
+          className="footer-wordmark mt-14 block overflow-hidden whitespace-nowrap text-[clamp(1.65rem,9.5vw,9rem)] font-medium leading-[.85] tracking-[-.04em]"
         >
           FRAMES BY FOTEK
         </a>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[11px] text-dim">
+          <p className="font-mono text-xs text-dim">
             © {COPYRIGHT_YEAR} FRAMES BY FOTEK
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/polityka-prywatnosci"
-              className="link-line text-xs text-muted transition-colors hover:text-paper"
+              className="link-line text-xs text-muted transition-colors duration-200 hover:text-paper"
             >
               Polityka prywatności
             </Link>
             <span className="hidden h-3 w-px bg-line sm:block" />
-            <p className="font-mono text-[11px] text-dim">
-              MAKE EVERY FRAME MATTER.
-            </p>
+            <p className="font-mono text-xs text-dim">Montaż · Motion · Content</p>
           </div>
         </div>
       </div>

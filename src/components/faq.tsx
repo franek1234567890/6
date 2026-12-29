@@ -6,7 +6,6 @@ import { faqCopy } from "../lib/content/hero";
 import { cn, revealDelay } from "../lib/utils";
 import { ArrowUpRightIcon, PlusIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
-import { SpotlightGrid } from "./spotlight-grid";
 
 /**
  * Akordeon FAQ: jeden otwarty panel naraz, płynne rozwijanie na
@@ -27,25 +26,22 @@ export function Faq() {
               description={faqCopy.description}
             />
 
-            <SpotlightGrid>
-              <div
-                data-spotlight
-                className="spotlight-card mt-10 rounded-[14px] border border-line bg-ink p-6"
-                data-reveal
-                style={revealDelay(180)}
-              >
-                <p className="text-base font-medium tracking-[-.01em] text-paper">
-                  {faqCopy.asideTitle}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {faqCopy.asideText}
-                </p>
-                <a href="#kontakt" className="btn btn-outline btn-sm mt-5">
-                  {faqCopy.asideCta}
-                  <ArrowUpRightIcon className="size-3.5" />
-                </a>
-              </div>
-            </SpotlightGrid>
+            <div
+              className="mt-10 rounded-[14px] border border-line bg-ink p-6 sm:p-8"
+              data-reveal
+              style={revealDelay(180)}
+            >
+              <p className="text-base font-medium text-paper">
+                {faqCopy.asideTitle}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {faqCopy.asideText}
+              </p>
+              <a href="#kontakt" className="btn btn-outline btn-sm mt-5">
+                {faqCopy.asideCta}
+                <ArrowUpRightIcon className="size-4" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -61,7 +57,7 @@ export function Faq() {
                   key={item.question}
                   className="border-t border-line first:border-t-0"
                   data-reveal
-                  style={revealDelay(index * 40)}
+                  style={revealDelay(Math.min(index, 5) * 40)}
                 >
                   <h3>
                     <button
@@ -73,13 +69,15 @@ export function Faq() {
                       className="group flex w-full items-start justify-between gap-6 py-5 text-left sm:py-6"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-[11px] text-dim tabular-nums transition-colors duration-200 group-hover:text-muted">
+                        <span className="w-9 shrink-0 font-mono text-xs text-dim tabular-nums transition-colors duration-200 group-hover:text-muted">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={cn(
-                            "text-base font-medium tracking-[-.01em] transition-[color,translate] duration-200 ease-[var(--ease-brand)] group-hover:translate-x-1 sm:text-lg",
-                            open ? "text-paper" : "text-paper/90 group-hover:text-paper",
+                            "text-base font-medium transition-colors duration-200 sm:text-lg",
+                            open
+                              ? "text-paper"
+                              : "text-paper/85 group-hover:text-paper",
                           )}
                         >
                           {item.question}
@@ -91,11 +89,11 @@ export function Faq() {
                         className={cn(
                           "faq-sign mt-0.5 grid size-6 shrink-0 place-items-center rounded-[6px] border border-line transition-colors duration-200",
                           open
-                            ? "border-line-strong text-lavender"
-                            : "text-muted group-hover:border-line-strong group-hover:text-lavender",
+                            ? "border-line-strong text-paper"
+                            : "text-muted group-hover:border-line-strong group-hover:text-paper",
                         )}
                       >
-                        <PlusIcon className="size-3.5" />
+                        <PlusIcon className="size-4" />
                       </span>
                     </button>
                   </h3>
@@ -108,7 +106,7 @@ export function Faq() {
                     data-open={open}
                   >
                     <div>
-                      <p className="max-w-[60ch] pb-6 pl-8 pr-10 text-sm leading-relaxed text-muted sm:text-[15px]">
+                      <p className="max-w-[60ch] pb-6 pl-[52px] pr-10 text-sm leading-relaxed text-muted sm:text-[15px]">
                         {item.answer}
                       </p>
                     </div>

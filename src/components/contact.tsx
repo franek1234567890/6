@@ -24,7 +24,6 @@ import {
   InstagramIcon,
   MailIcon,
 } from "./icons";
-import { SpotlightGrid } from "./spotlight-grid";
 
 type FieldName = "name" | "email" | "service" | "message";
 type FormValues = Record<FieldName, string>;
@@ -227,16 +226,16 @@ export function Contact() {
           </div>
 
           <h2
-            className="display mt-8 text-[clamp(2.6rem,7vw,5.25rem)]"
+            className="display mt-8 text-[clamp(2.5rem,5.6vw,4.5rem)]"
             data-reveal
           >
-            LET&apos;S CREATE
+            ZRÓBMY COŚ
             <br />
-            <span className="text-violet-light">SOMETHING.</span>
+            <span className="text-accent">RAZEM</span>
           </h2>
 
           <p
-            className="mt-7 text-2xl font-medium tracking-[-.03em] text-paper sm:text-3xl"
+            className="mt-7 text-2xl font-medium text-paper sm:text-3xl"
             data-reveal
             style={revealDelay(60)}
           >
@@ -304,10 +303,10 @@ export function Contact() {
                     href={site.contact.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-line group inline-flex items-center gap-1.5 break-all text-base text-paper"
+                    className="link-line inline-flex items-center gap-1.5 break-all text-base text-paper"
                   >
                     {site.contact.instagramHandle}
-                    <ArrowUpRightIcon className="size-3.5 text-lavender transition-transform duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRightIcon className="size-4 text-muted" />
                   </a>
                 </dd>
               </div>
@@ -317,33 +316,20 @@ export function Contact() {
               <dt className="label text-dim">Tryb pracy</dt>
               <dd className="mt-2 text-sm text-paper">{site.contact.location}</dd>
             </div>
-
-            <div>
-              <dt className="label text-dim">Kanał</dt>
-              <dd className="mt-2 text-sm text-paper">
-                {hasFormEndpoint
-                  ? "Formularz obok"
-                  : hasEmail || hasInstagram
-                    ? "Formularz obok lub wiadomość prywatna"
-                    : "Formularz obok — przygotowuje treść wiadomości"}
-              </dd>
-            </div>
           </dl>
         </div>
 
         <div className="lg:col-span-6">
-          <SpotlightGrid>
-            <div
-              id="kontakt-form"
-              data-spotlight
-              className="spotlight-card scroll-mt-28 rounded-[14px] border border-line bg-ink-2 p-5 sm:p-8"
-              data-reveal
-              style={revealDelay(120)}
-            >
+          <div
+            id="kontakt-form"
+            className="scroll-mt-28 rounded-[14px] border border-line bg-ink-2 p-6 sm:p-8"
+            data-reveal
+            style={revealDelay(120)}
+          >
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="label text-dim">Formularz</p>
-                <h3 className="mt-2 text-xl font-medium tracking-[-.02em] text-paper">
+                <h3 className="mt-2 text-xl font-medium text-paper">
                   {contactCopy.formTitle}
                 </h3>
               </div>
@@ -364,7 +350,7 @@ export function Contact() {
                     type="text"
                     required
                     autoComplete="name"
-                    placeholder="Jak masz na imię?"
+                    placeholder="np. Jan"
                     value={values.name}
                     onChange={updateField("name")}
                     aria-invalid={errors.name ? "true" : undefined}
@@ -492,7 +478,7 @@ export function Contact() {
                 {status === "prepared" ? (
                   <div className="mt-5 rounded-[10px] border border-line bg-surface/50 p-4 sm:p-5">
                     <p className="flex items-center gap-2 text-sm font-medium text-paper">
-                      <CheckIcon className="size-4 shrink-0 text-lavender" />
+                      <CheckIcon className="size-4 shrink-0 text-accent" />
                       Wiadomość gotowa do wysłania
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -502,7 +488,7 @@ export function Contact() {
 
                     <pre
                       ref={messageRef}
-                      className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[8px] border border-line bg-ink p-4 font-mono text-[11px] leading-relaxed text-muted"
+                      className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[8px] border border-line bg-ink p-4 font-mono text-xs leading-relaxed text-muted"
                     >
                       {preparedText}
                     </pre>
@@ -514,9 +500,9 @@ export function Contact() {
                         className="btn btn-primary btn-sm"
                       >
                         {copyState === "ok" ? (
-                          <CheckIcon className="size-3.5" />
+                          <CheckIcon className="size-4" />
                         ) : (
-                          <CopyIcon className="size-3.5" />
+                          <CopyIcon className="size-4" />
                         )}
                         {copyState === "ok"
                           ? "Skopiowano"
@@ -525,7 +511,7 @@ export function Contact() {
 
                       {hasEmail ? (
                         <a href={mailtoHref} className="btn btn-outline btn-sm">
-                          <MailIcon className="size-3.5" />
+                          <MailIcon className="size-4" />
                           Otwórz w programie pocztowym
                         </a>
                       ) : null}
@@ -537,7 +523,7 @@ export function Contact() {
                           rel="noreferrer"
                           className="btn btn-outline btn-sm"
                         >
-                          <InstagramIcon className="size-3.5" />
+                          <InstagramIcon className="size-4" />
                           Instagram
                         </a>
                       ) : null}
@@ -572,8 +558,7 @@ export function Contact() {
                 ) : null}
               </div>
             </form>
-            </div>
-          </SpotlightGrid>
+          </div>
         </div>
       </div>
     </section>

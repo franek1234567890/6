@@ -26,12 +26,10 @@ function BrandMark({ onClick }: { onClick?: () => void }) {
     >
       <span
         aria-hidden="true"
-        className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line transition-colors group-hover:border-line-strong"
+        className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line transition-colors duration-200 group-hover:border-line-strong"
       >
-        <span className="font-mono text-[10px] text-paper">
-          F/F
-        </span>
-        <span className="absolute -right-px -top-px size-1 bg-violet-light" />
+        <span className="font-mono text-[11px] text-paper">F/F</span>
+        <span className="absolute -right-px -top-px size-1 bg-accent" />
       </span>
       <span className="text-[13px] font-medium tracking-[.02em] text-paper">
         FRAMES <span className="text-dim">BY</span> FOTEK
@@ -159,7 +157,7 @@ export function SiteHeader() {
             className="btn btn-primary btn-sm hidden sm:inline-flex"
           >
             Porozmawiajmy
-            <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-3.5" />
+            <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4" />
           </a>
 
           <button
@@ -186,7 +184,7 @@ export function SiteHeader() {
         }}
       >
         <div className="flex h-full flex-col">
-          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-5">
+          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-[clamp(20px,4.5vw,64px)]">
             <BrandMark onClick={closeMenu} />
             <button
               ref={closeButtonRef}
@@ -201,7 +199,7 @@ export function SiteHeader() {
 
           <nav
             aria-label="Nawigacja mobilna"
-            className="flex-1 overflow-y-auto px-5 py-6"
+            className="flex-1 overflow-y-auto px-[clamp(20px,4.5vw,64px)] py-6"
           >
             <ul>
               {navLinks.map((link, index) => (
@@ -212,15 +210,15 @@ export function SiteHeader() {
                     aria-current={active === link.href ? "true" : undefined}
                     className="group flex items-center justify-between gap-4 py-4 text-paper"
                   >
-                    <span className="flex items-baseline gap-4 transition-transform duration-300 ease-[var(--ease-brand)] group-hover:translate-x-1">
-                      <span className="w-6 font-mono text-[11px] text-dim tabular-nums transition-colors duration-300 group-hover:text-muted">
+                    <span className="flex items-baseline gap-4">
+                      <span className="w-9 font-mono text-xs text-dim tabular-nums">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[clamp(1.75rem,7vw,2.25rem)] font-medium tracking-[-.04em]">
+                      <span className="text-[clamp(1.75rem,7vw,2.25rem)] font-medium tracking-[-.02em] transition-colors duration-200 group-hover:text-paper">
                         {link.label}
                       </span>
                     </span>
-                    <ArrowUpRightIcon className="size-5 shrink-0 text-dim transition-[translate,color] duration-300 ease-[var(--ease-brand)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-paper" />
+                    <ArrowUpRightIcon className="size-5 shrink-0 text-dim transition-colors duration-200 group-hover:text-paper" />
                   </a>
                 </li>
               ))}
@@ -238,15 +236,15 @@ export function SiteHeader() {
             </div>
           </nav>
 
-          <div className="shrink-0 border-t border-line px-5 py-5">
+          <div className="shrink-0 border-t border-line px-[clamp(20px,4.5vw,64px)] py-5">
             <p className="label text-dim">Kontakt</p>
-            <div className="mt-3 flex flex-col gap-2.5">
+            <div className="mt-3 flex flex-col gap-2">
               {hasEmail ? (
                 <a
                   href={`mailto:${site.contact.email}`}
                   className="link-line inline-flex w-fit items-center gap-2 text-sm text-paper"
                 >
-                  <MailIcon className="size-4 text-lavender" />
+                  <MailIcon className="size-4 text-muted" />
                   {site.contact.email}
                 </a>
               ) : null}
@@ -258,7 +256,7 @@ export function SiteHeader() {
                   rel="noreferrer"
                   className="link-line inline-flex w-fit items-center gap-2 text-sm text-paper"
                 >
-                  <InstagramIcon className="size-4 text-lavender" />
+                  <InstagramIcon className="size-4 text-muted" />
                   {site.contact.instagramHandle}
                 </a>
               ) : null}
