@@ -7,6 +7,11 @@ import {
   type ReactNode,
 } from "react";
 
+/**
+ * Ustawia `--mx` / `--my` na kafelku z atrybutem `data-spotlight`, żeby CSS
+ * mogło narysować poświatę dokładnie pod kursorem (jak w pierwotnym
+ * portfolio). Reaguje tylko na mysz — dotyk i klawiatura nie dostają glow.
+ */
 export function SpotlightGrid({
   children,
   className,
