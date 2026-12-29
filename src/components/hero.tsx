@@ -6,11 +6,13 @@ export function Hero() {
   return (
     <section id="start" className="relative pt-[72px]">
       <div className="shell flex min-h-[calc(100svh-72px)] flex-col justify-center py-14 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,660px)_minmax(0,1fr)]">
-          <div className="min-w-0 lg:col-span-7 xl:col-span-1">
+        {/* Dwie kolumny dopiero od `xl`: przy 1024–1279 edytor miał 386 px
+            szerokości i gubił panele (container queries), więc hero zostaje
+            ułożone jedno pod drugim, a workspace zajmuje całą szerokość. */}
+        <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,660px)_minmax(0,1fr)] xl:gap-8">
+          <div className="min-w-0">
             <p
               className="hero-fade label flex items-center gap-2"
-              style={{ animationDelay: "0.05s" }}
             >
               <span aria-hidden="true" className="size-1.5 shrink-0 bg-accent" />
               {hero.eyebrow}
@@ -21,7 +23,7 @@ export function Hero() {
                 <span className="hero-clip" key={lineIndex}>
                   <span
                     className="hero-rise"
-                    style={{ animationDelay: `${0.1 + lineIndex * 0.09}s` }}
+                    style={{ animationDelay: `${lineIndex * 55}ms` }}
                   >
                     {line.map((part) => (
                       <span
@@ -38,14 +40,14 @@ export function Hero() {
 
             <p
               className="hero-fade mt-7 max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg"
-              style={{ animationDelay: "0.34s" }}
+              style={{ animationDelay: "90ms" }}
             >
               {hero.lead}
             </p>
 
             <div
               className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row"
-              style={{ animationDelay: "0.44s" }}
+              style={{ animationDelay: "135ms" }}
             >
               <a href={hero.primaryCta.href} className="btn btn-primary">
                 {hero.primaryCta.label}
@@ -58,8 +60,8 @@ export function Hero() {
           </div>
 
           <div
-            className="hero-fade min-w-0 lg:col-span-5 xl:col-span-1 lg:-mr-4 xl:-mr-8"
-            style={{ animationDelay: "0.26s" }}
+            className="hero-workspace min-w-0 xl:-mr-8"
+            style={{ animationDelay: "55ms" }}
           >
             <HeroEditor />
           </div>
@@ -67,7 +69,7 @@ export function Hero() {
 
         <div
           className="hero-fade mt-14 border-t border-line pt-5 sm:mt-16"
-          style={{ animationDelay: "0.6s" }}
+          style={{ animationDelay: "175ms" }}
         >
           <div className="flex flex-wrap items-start justify-between gap-6">
             <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">

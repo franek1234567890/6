@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { MotionProvider, ScrollProgress } from "../components/motion";
 import { BackToTop } from "../components/back-to-top";
@@ -74,18 +73,8 @@ export default function RootLayout({
     <html
       lang="pl"
       className={`${geistSans.variable} ${geistMono.variable} h-full`}
-      suppressHydrationWarning
     >
       <body className="min-h-full bg-ink font-sans text-paper antialiased">
-        {/* Ustawiane przed pierwszym malowaniem: animacje reveal tylko gdy JS działa. */}
-        <Script
-          id="js-detection"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-
         {/* Kolejność w DOM = kolejność Tab: skip link najpierw, przycisk
             powrotu na górę na końcu (wizualnie i tak jest `fixed`). */}
         <a href="#main-content" className="skip-link">

@@ -255,28 +255,41 @@ export function HeroEditor() {
     });
     resizeObserver.observe(lane);
 
-    let visible = true;
+    const connection = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    const shouldSaveData = () =>
+      connection?.saveData ||
+      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+
+    let visible = false;
+    let monitorVisible = false;
     const syncVideo = () => {
       if (!video) return;
-      if (motionQuery.matches || !visible) video.pause();
-      else void video.play().catch(() => {});
+      if (motionQuery.matches || !monitorVisible || document.hidden || shouldSaveData()) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) video.src = "/works/orbita-violet.mp4";
+      void video.play().catch(() => {});
     };
-    const visibilityObserver = new IntersectionObserver((entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
-      syncVideo();
-    });
-    visibilityObserver.observe(root);
 
     let raf = 0;
     let started = 0;
+    let elapsedBeforePause = 0;
+    let lastElapsed = 0;
     let lastFull = "";
     let lastShort = "";
     let lastActive = "";
     const render = (now: number) => {
       raf = requestAnimationFrame(render);
-      if (!visible || laneWidth <= 0) return;
 
-      const elapsed = (now - started) % LOOP_MS;
+      const elapsed = (elapsedBeforePause + (now - started)) % LOOP_MS;
+      lastElapsed = elapsed;
+      if (laneWidth <= 0) return;
+
       const progress = elapsed / LOOP_MS;
       const timeSeconds = progress * TIMELINE_SECONDS;
       const frames = Math.min(
@@ -321,9 +334,22 @@ export function HeroEditor() {
       }
     };
 
-    const stopMotion = () => {
-      cancelAnimationFrame(raf);
+    // Pętla żyje tylko wtedy, gdy workspace jest na ekranie — poza viewportem
+    // nie ma po co budzić klatek ani akumulatora.
+    function startLoop() {
+      if (raf || motionQuery.matches || !visible || document.hidden) return;
+      started = performance.now();
+      raf = requestAnimationFrame(render);
+    }
+
+    function pauseLoop() {
+      if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      elapsedBeforePause = lastElapsed;
+    }
+
+    const stopMotion = () => {
+      pauseLoop();
       delete root.dataset.anim;
       playhead.style.removeProperty("transform");
       for (const event of popEvents) delete event.el.dataset.on;
@@ -335,12 +361,29 @@ export function HeroEditor() {
     };
 
     const startMotion = () => {
-      if (raf || motionQuery.matches) return;
+      if (motionQuery.matches) return;
       root.dataset.anim = "true";
-      started = performance.now();
-      raf = requestAnimationFrame(render);
+      startLoop();
       syncVideo();
     };
+
+    const syncVisibility = () => {
+      const active = visible && !document.hidden;
+      root.dataset.paused = String(!active);
+      if (active) startLoop();
+      else pauseLoop();
+      syncVideo();
+    };
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === root) visible = entry.isIntersecting;
+        if (entry.target === video) monitorVisible = entry.isIntersecting;
+      }
+      syncVisibility();
+    });
+    visibilityObserver.observe(root);
+    if (video) visibilityObserver.observe(video);
+    document.addEventListener("visibilitychange", syncVisibility);
 
     const onMotionChange = (event: MediaQueryListEvent) => {
       if (event.matches) stopMotion();
@@ -348,14 +391,17 @@ export function HeroEditor() {
     };
     motionQuery.addEventListener("change", onMotionChange);
     startMotion();
+    syncVisibility();
 
     return () => {
-      cancelAnimationFrame(raf);
+      pauseLoop();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
       motionQuery.removeEventListener("change", onMotionChange);
       video?.pause();
       delete root.dataset.anim;
+      delete root.dataset.paused;
       playhead.style.removeProperty("transform");
       for (const event of popEvents) delete event.el.dataset.on;
       for (const clip of timelineClips) delete clip.el.dataset.active;
@@ -432,13 +478,14 @@ export function HeroEditor() {
               <div className="relative aspect-video overflow-hidden rounded-[4px] bg-ink ring-1 ring-line-soft">
                 <video
                   ref={videoRef}
-                  src="/works/orbita-violet.mp4"
                   poster="/works/orbita-violet.jpg"
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   tabIndex={-1}
+                  aria-hidden="true"
+                  disablePictureInPicture
                   className="absolute inset-0 h-full w-full object-cover"
                 />
 

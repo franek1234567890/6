@@ -64,8 +64,10 @@ export function SmoothScroll() {
         // upewniamy się, że blokada przewijania jest zdjęta, inaczej Lenis
         // zignorowałby scrollTo (jest zatrzymany).
         setScrollLocked(false);
+        if (!section.hasAttribute("tabindex")) section.tabIndex = -1;
+        section.focus({ preventScroll: true });
         lenis.scrollTo(section, { offset: ANCHOR_OFFSET, duration: 1.1 });
-        window.history.pushState(null, "", href);
+        if (window.location.hash !== href) window.history.pushState(null, "", href);
       };
 
       const dialog = target.closest("dialog");

@@ -22,6 +22,8 @@ import { SectionHeading } from "./section-heading";
 
 const ALL = "Wszystkie" as const;
 type Filter = typeof ALL | WorkCategory;
+type Direction = -1 | 1;
+type Selection = { work: Work; direction: Direction | 0 };
 
 /** Pliki wideo odtwarzamy natywnie, resztę (YouTube/Vimeo) przez iframe. */
 function isVideoFile(src: string) {
@@ -53,7 +55,7 @@ function WorkCard({
 }: {
   work: Work;
   index: number;
-  onOpen: (work: Work) => void;
+  onOpen: (work: Work, trigger: HTMLButtonElement) => void;
 }) {
   const featured = Boolean(work.featured);
 
@@ -66,10 +68,12 @@ function WorkCard({
       <article>
         <button
           type="button"
-          onClick={() => onOpen(work)}
+          onClick={(event) => onOpen(work, event.currentTarget)}
           aria-label={`Otwórz projekt: ${work.title}`}
+          aria-haspopup="dialog"
+          data-tilt
           className={cn(
-            "group relative block w-full overflow-hidden rounded-[10px] border border-line bg-ink-2 text-left transition-colors duration-200 hover:border-line-strong",
+            "work-card group relative isolate block w-full overflow-hidden rounded-[10px] border border-line bg-ink-2 text-left transition-colors duration-200 hover:border-line-strong",
             featured ? "aspect-[16/10]" : "aspect-[4/5]",
           )}
         >
@@ -82,7 +86,7 @@ function WorkCard({
                 ? "(min-width: 1024px) 66vw, 100vw"
                 : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             }
-            className="object-cover"
+            className="work-thumbnail object-cover"
           />
 
           <span
@@ -128,42 +132,89 @@ function WorkCard({
 }
 
 function WorkDialog({
-  work,
+  selection,
+  position,
+  total,
+  onStep,
   onClose,
 }: {
-  work: Work | null;
+  selection: Selection | null;
+  position: number;
+  total: number;
+  onStep: (direction: Direction) => void;
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const locked = useRef(false);
+  const work = selection?.work;
+  const isSelected = Boolean(selection);
+
+  useEffect(() => {
+    return () => {
+      if (locked.current) {
+        setScrollLocked(false);
+        locked.current = false;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (work && !dialog.open) {
+    if (isSelected && !dialog.open) {
       dialog.showModal();
       setScrollLocked(true);
+      locked.current = true;
     }
-  }, [work]);
+  }, [isSelected]);
 
   const handleClose = () => {
+    if (!locked.current || dialogRef.current?.open) return;
+    locked.current = false;
     setScrollLocked(false);
     onClose();
+  };
+
+  const dismiss = () => {
+    dialogRef.current?.close();
+    handleClose();
+  };
+
+  const step = (direction: Direction) => {
+    if (contentRef.current?.contains(document.activeElement)) {
+      closeButtonRef.current?.focus({ preventScroll: true });
+    }
+    if (dialogRef.current) dialogRef.current.scrollTop = 0;
+    onStep(direction);
   };
 
   return (
     <dialog
       ref={dialogRef}
-      className="dialog"
+      className={cn("dialog", total > 1 && "project-gallery")}
       aria-label={work ? `Projekt: ${work.title}` : "Projekt"}
       onClose={handleClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        dismiss();
+      }}
+      onKeyDown={(event) => {
+        if (total < 2 || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        if (event.target instanceof Element && event.target.closest("video, iframe")) return;
+        event.preventDefault();
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      }}
       onClick={(event) => {
-        if (event.target === dialogRef.current) dialogRef.current.close();
+        if (event.target === dialogRef.current) dismiss();
       }}
     >
-      {work ? (
+      {selection && work ? (
         <div className="flex flex-col">
-          <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-ink-2 px-5 py-4 sm:px-6">
             <div className="min-w-0">
               <p className="font-mono text-xs text-muted">{work.category}</p>
               <h3 className="mt-1 text-lg font-medium text-paper sm:text-xl">
@@ -171,8 +222,9 @@ function WorkDialog({
               </h3>
             </div>
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={dismiss}
               aria-label="Zamknij podgląd projektu"
               className="grid size-10 shrink-0 place-items-center rounded-[8px] border border-line text-paper transition-colors duration-200 hover:border-line-strong hover:bg-surface"
             >
@@ -180,81 +232,166 @@ function WorkDialog({
             </button>
           </div>
 
-          <div className="grid lg:grid-cols-[1.35fr_.65fr]">
-            <div className="flex items-center justify-center bg-black">
-              {work.video ? (
-                isVideoFile(work.video) ? (
-                  <video
-                    key={work.video}
-                    src={work.video}
-                    poster={work.thumbnail}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="max-h-[62dvh] w-full object-contain"
-                  >
-                    Twoja przeglądarka nie obsługuje odtwarzania wideo.
-                  </video>
-                ) : (
-                  <iframe
-                    key={work.video}
-                    src={work.video}
-                    title={`Film: ${work.title}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                    className="aspect-video max-h-[62dvh] w-full border-0"
-                  />
-                )
-              ) : (
-                <div className="relative aspect-[16/10] w-full">
-                  <Image
-                    src={work.thumbnail}
-                    alt={`Miniatura projektu: ${work.title}`}
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    className="object-contain"
-                  />
-                </div>
-              )}
+          {total > 1 ? (
+            <div
+              role="group"
+              aria-label="Nawigacja po projektach"
+              className="flex items-center justify-between gap-4 border-t border-line px-5 py-3 sm:px-6"
+            >
+              <button
+                type="button"
+                aria-label="Poprzedni projekt"
+                aria-keyshortcuts="ArrowLeft"
+                className="btn btn-outline btn-sm"
+                onClick={() => step(-1)}
+              >
+                <ArrowRightIcon className="size-4 rotate-180" />
+                <span className="hidden sm:inline">Poprzedni</span>
+              </button>
+              <p role="status" className="font-mono text-xs tabular-nums text-muted">
+                <span className="sr-only">{work.title}. Projekt {position} z {total}</span>
+                <span aria-hidden="true">{position} / {total}</span>
+              </p>
+              <button
+                type="button"
+                aria-label="Następny projekt"
+                aria-keyshortcuts="ArrowRight"
+                className="btn btn-outline btn-sm"
+                onClick={() => step(1)}
+              >
+                <span className="hidden sm:inline">Następny</span>
+                <ArrowRightIcon className="btn-arrow size-4" />
+              </button>
             </div>
+          ) : null}
 
-            <div className="flex flex-col gap-5 border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0">
-              {work.description ? (
-                <p className="text-sm leading-relaxed text-muted">
-                  {work.description}
-                </p>
-              ) : null}
-
-              <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5">
-                <div>
-                  <dt className="label text-dim">Kategoria</dt>
-                  <dd className="mt-1 text-sm text-paper">{work.category}</dd>
-                </div>
-                <div>
-                  <dt className="label text-dim">Format</dt>
-                  <dd className="mt-1 text-sm text-paper">
-                    {work.video ? "Wideo" : "Realizacja"}
-                  </dd>
-                </div>
-              </dl>
-
-              {work.externalUrl ? (
-                <a
-                  href={work.externalUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline btn-sm mt-auto w-fit"
-                >
-                  Zobacz publikację
-                  <ExternalLinkIcon className="size-4" />
-                </a>
-              ) : null}
-            </div>
+          <div ref={contentRef} className="overflow-hidden">
+            <ProjectContent
+              key={work.id}
+              work={work}
+              direction={selection.direction}
+              onSwipe={total > 1 ? step : undefined}
+            />
           </div>
         </div>
       ) : null}
     </dialog>
+  );
+}
+
+function ProjectContent({
+  work,
+  direction,
+  onSwipe,
+}: {
+  work: Work;
+  direction: Selection["direction"];
+  onSwipe?: (direction: Direction) => void;
+}) {
+  const [videoFailed, setVideoFailed] = useState(false);
+  const touchStart = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  return (
+    <div
+      data-direction={direction}
+      className="project-content grid lg:grid-cols-[1.35fr_.65fr]"
+    >
+      <div className="flex items-center justify-center bg-black">
+        {videoFailed ? (
+          <p role="status" className="grid aspect-video w-full place-items-center p-6 text-center text-sm text-muted">
+            Nie udało się odtworzyć filmu. Zamknij podgląd i spróbuj ponownie.
+          </p>
+        ) : work.video ? (
+          isVideoFile(work.video) ? (
+            <video
+              src={work.video}
+              poster={work.thumbnail}
+              controls
+              playsInline
+              preload="metadata"
+              onError={() => setVideoFailed(true)}
+              className="max-h-[62dvh] w-full object-contain"
+            >
+              Twoja przeglądarka nie obsługuje odtwarzania wideo.
+            </video>
+          ) : (
+            <iframe
+              src={work.video}
+              title={`Film: ${work.title}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              className="aspect-video max-h-[62dvh] w-full border-0"
+            />
+          )
+        ) : (
+          <div
+            className={cn(
+              "relative aspect-[16/10] w-full",
+              onSwipe && "touch-pan-y touch-pinch-zoom",
+            )}
+            onPointerDown={(event) => {
+              if (!onSwipe || event.pointerType !== "touch") return;
+              touchStart.current = event.isPrimary
+                ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+                : null;
+            }}
+            onPointerCancel={() => {
+              touchStart.current = null;
+            }}
+            onPointerUp={(event) => {
+              const start = touchStart.current;
+              if (!start || event.pointerId !== start.id) return;
+              touchStart.current = null;
+              const dx = event.clientX - start.x;
+              const dy = event.clientY - start.y;
+              if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                onSwipe?.(dx < 0 ? 1 : -1);
+              }
+            }}
+          >
+            <Image
+              src={work.thumbnail}
+              alt={`Miniatura projektu: ${work.title}`}
+              fill
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="object-contain"
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-5 border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0">
+        {work.description ? (
+          <p className="text-sm leading-relaxed text-muted">{work.description}</p>
+        ) : null}
+
+        <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5">
+          <div>
+            <dt className="label text-dim">Kategoria</dt>
+            <dd className="mt-1 text-sm text-paper">{work.category}</dd>
+          </div>
+          <div>
+            <dt className="label text-dim">Format</dt>
+            <dd className="mt-1 text-sm text-paper">
+              {work.video ? "Wideo" : "Realizacja"}
+            </dd>
+          </div>
+        </dl>
+
+        {work.externalUrl ? (
+          <a
+            href={work.externalUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-outline btn-sm mt-auto w-fit"
+          >
+            Zobacz publikację
+            <ExternalLinkIcon className="size-4" />
+          </a>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
@@ -313,7 +450,8 @@ function EmptyPortfolio() {
 
 export function Portfolio() {
   const [filter, setFilter] = useState<Filter>(ALL);
-  const [selected, setSelected] = useState<Work | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
 
   const filters = useMemo(() => availableFilters(), []);
   const visible = useMemo(
@@ -322,6 +460,28 @@ export function Portfolio() {
   );
 
   const hasWorks = works.length > 0;
+  const selectedIndex = selection ? visible.indexOf(selection.work) : -1;
+
+  const openWork = (work: Work, button: HTMLButtonElement) => {
+    opener.current = button;
+    setSelection({ work, direction: 0 });
+  };
+
+  const step = (direction: Direction) => {
+    setSelection((current) => {
+      if (!current || visible.length < 2) return current;
+      const currentIndex = visible.indexOf(current.work);
+      if (currentIndex < 0) return current;
+      const next = (currentIndex + direction + visible.length) % visible.length;
+      return { work: visible[next], direction };
+    });
+  };
+
+  const closeWork = () => {
+    setSelection(null);
+    opener.current?.focus({ preventScroll: true });
+    opener.current = null;
+  };
 
   return (
     <section id="portfolio" className="section border-t border-line">
@@ -330,8 +490,8 @@ export function Portfolio() {
           index="02"
           label={worksCopy.label}
           title={worksCopy.title}
-          description={worksCopy.description}
-          meta={hasWorks ? projectsCount(works.length) : "00 / 00"}
+          description={hasWorks ? worksCopy.description : undefined}
+          meta={hasWorks ? projectsCount(works.length) : undefined}
         />
 
         {hasWorks ? (
@@ -376,7 +536,7 @@ export function Portfolio() {
                   key={work.id}
                   work={work}
                   index={index}
-                  onOpen={setSelected}
+                  onOpen={openWork}
                 />
               ))}
             </ul>
@@ -387,7 +547,13 @@ export function Portfolio() {
               </p>
             ) : null}
 
-            <WorkDialog work={selected} onClose={() => setSelected(null)} />
+            <WorkDialog
+              selection={selection}
+              position={selectedIndex + 1}
+              total={visible.length}
+              onStep={step}
+              onClose={closeWork}
+            />
           </>
         ) : (
           <EmptyPortfolio />

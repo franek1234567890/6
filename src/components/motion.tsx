@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const REVEAL_DURATION = 550;
+const REVEAL_DURATION = 480;
 const REVEAL_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function readDelay(styles: CSSStyleDeclaration) {
@@ -13,40 +13,27 @@ function readDelay(styles: CSSStyleDeclaration) {
 /**
  * Animacje wejścia oparte o Web Animations API.
  *
- * Nie dopisujemy klas do elementów renderowanych przez Reacta — animacja
- * jest wyłącznie warstwą prezentacji, więc nie uczestniczy w porównaniu
- * hydracji. Po zakończeniu ustawiamy `data-revealed` i zwalniamy animację,
- * żeby nie zostawiać na stałe `transform` / `opacity` na warstwie.
+ * Stan animacji trzymamy w WAAPI, poza atrybutami hydratującego się DOM.
  */
-function animateReveal(element: HTMLElement) {
-  const styles = window.getComputedStyle(element);
-  const variant = element.dataset.reveal ?? "up";
-  const delay = readDelay(styles);
-
-  let from: Keyframe;
-  if (variant === "fade") {
-    from = { opacity: 0 };
-  } else if (variant === "scale") {
-    from = { opacity: 0, transform: "scale(0.98)" };
-  } else {
-    from = { opacity: 0, transform: "translate3d(0, 12px, 0)" };
+function animateReveal(element: HTMLElement, pending: boolean) {
+  const variant = element.dataset.reveal;
+  const opacity = pending ? 0.2 : 0.55;
+  const from: Keyframe = { opacity };
+  const to: Keyframe = { opacity: 1 };
+  if (variant === "mask" && CSS.supports("clip-path", "inset(5% 0)")) {
+    from.clipPath = "inset(0 0 8% 0)";
+    to.clipPath = "inset(0)";
+  } else if (variant !== "fade") {
+    from.transform = "translateY(14px)";
+    to.transform = "none";
   }
 
-  const animation = element.animate([from, { opacity: 1, transform: "none" }], {
+  return element.animate([from, to], {
     duration: REVEAL_DURATION,
-    delay,
+    delay: pending ? readDelay(window.getComputedStyle(element)) : 0,
     easing: REVEAL_EASING,
     fill: "both",
   });
-
-  animation.finished
-    .then(() => {
-      element.dataset.revealed = "";
-      animation.cancel();
-    })
-    .catch(() => {
-      // Animacja przerwana (element zniknął) — nie ma czego sprzątać.
-    });
 }
 
 /**
@@ -55,69 +42,179 @@ function animateReveal(element: HTMLElement) {
  */
 export function MotionProvider() {
   useEffect(() => {
-    const root = document.documentElement;
-
-    if (!root.classList.contains("js")) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (
       !("IntersectionObserver" in window) ||
       typeof Element.prototype.animate !== "function"
-    ) {
-      root.classList.remove("js");
-      return;
-    }
+    ) return;
 
-    const revealed = new WeakSet<Element>();
-    const observed = new WeakSet<Element>();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pending = new Set<HTMLElement>();
+    const active = new Map<HTMLElement, Animation>();
+    const seen = new WeakSet<HTMLElement>();
 
-    const reveal = (element: Element) => {
-      if (!(element instanceof HTMLElement) || revealed.has(element)) return;
-      if (element.hasAttribute("data-revealed")) return;
-      revealed.add(element);
-      animateReveal(element);
+    const show = (element: HTMLElement) => {
+      pending.delete(element);
+      observer.unobserve(element);
+      active.get(element)?.cancel();
+      active.delete(element);
+    };
+
+    const reveal = (element: HTMLElement) => {
+      if (reduced.matches || element.contains(document.activeElement)) {
+        show(element);
+        return;
+      }
+
+      const animation = animateReveal(element, pending.has(element));
+      pending.delete(element);
+      observer.unobserve(element);
+      active.set(element, animation);
+      animation.finished.then(() => show(element), () => {});
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          observer.unobserve(entry.target);
-          reveal(entry.target);
+          if (entry.isIntersecting && entry.target instanceof HTMLElement && pending.has(entry.target)) {
+            reveal(entry.target);
+          }
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px 32px 0px" },
     );
 
-    const register = (scope: ParentNode) => {
-      const elements: Element[] =
-        scope instanceof Element && scope.matches("[data-reveal]")
-          ? [scope, ...scope.querySelectorAll("[data-reveal]")]
-          : [...scope.querySelectorAll("[data-reveal]")];
+    const register = (scopes: ParentNode[], animateVisible: boolean) => {
+      const viewport = window.innerHeight;
+      const targets: { element: HTMLElement; below: boolean }[] = [];
 
-      for (const element of elements) {
-        if (observed.has(element)) continue;
-        observed.add(element);
-        if (element instanceof HTMLElement) observer.observe(element);
+      for (const scope of scopes) {
+        const elements = [...scope.querySelectorAll<HTMLElement>("[data-reveal]")];
+        if (scope instanceof HTMLElement && scope.hasAttribute("data-reveal")) {
+          elements.unshift(scope);
+        }
+        for (const element of elements) {
+          if (seen.has(element) || !element.isConnected) continue;
+          seen.add(element);
+          if (!reduced.matches) {
+            targets.push({ element, below: element.getBoundingClientRect().top > viewport });
+          }
+        }
+      }
+
+      for (const { element, below } of targets) {
+        if (below) {
+          pending.add(element);
+          observer.observe(element);
+        } else if (animateVisible) {
+          reveal(element);
+        }
       }
     };
 
-    register(document);
-
-    // HMR albo warunkowy render mogą podmienić węzły — nowe elementy muszą
-    // trafić do obserwatora, inaczej zostałyby ukryte na zawsze.
+    register([document], false);
     const mutations = new MutationObserver((records) => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          if (node instanceof Element) register(node);
+      if (records.some((record) => [...record.removedNodes].some((node) => node instanceof Element))) {
+        for (const element of [...pending, ...active.keys()]) {
+          if (!element.isConnected) {
+            show(element);
+            seen.delete(element);
+          }
         }
       }
+      const added = records.flatMap((record) =>
+        [...record.addedNodes].filter((node) => node instanceof Element),
+      );
+      if (added.length) register(added, true);
     });
 
+    const showFocused = (event: FocusEvent) => {
+      if (!(event.target instanceof HTMLElement)) return;
+      for (const element of [...pending, ...active.keys()]) {
+        if (element.contains(event.target)) show(element);
+      }
+    };
+    const stopAnimations = () => {
+      for (const element of [...pending, ...active.keys()]) show(element);
+    };
+    const onPreference = () => {
+      if (reduced.matches) stopAnimations();
+    };
+
     mutations.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("focusin", showFocused);
+    reduced.addEventListener("change", onPreference);
 
     return () => {
+      stopAnimations();
       observer.disconnect();
       mutations.disconnect();
+      document.removeEventListener("focusin", showFocused);
+      reduced.removeEventListener("change", onPreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    const pointerMotion = window.matchMedia(
+      "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    let surface: HTMLElement | null = null;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    const resetTilt = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      surface?.style.removeProperty("--tilt-x");
+      surface?.style.removeProperty("--tilt-y");
+      surface = null;
+    };
+
+    const updateTilt = () => {
+      frame = 0;
+      if (!surface?.isConnected) return;
+      const bounds = surface.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const horizontal = Math.min(1, Math.max(-1, (x - bounds.left) / bounds.width * 2 - 1));
+      const vertical = Math.min(1, Math.max(-1, (y - bounds.top) / bounds.height * 2 - 1));
+      surface.style.setProperty("--tilt-x", `${(-vertical * 4).toFixed(2)}deg`);
+      surface.style.setProperty("--tilt-y", `${(horizontal * 5).toFixed(2)}deg`);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (!pointerMotion.matches || event.pointerType !== "mouse") return;
+      const target = event.target instanceof Element
+        ? event.target.closest<HTMLElement>("[data-tilt]")
+        : null;
+      if (target !== surface) resetTilt();
+      if (!target) return;
+      surface = target;
+      x = event.clientX;
+      y = event.clientY;
+      if (!frame) frame = window.requestAnimationFrame(updateTilt);
+    };
+
+    const onExit = (event: PointerEvent) => {
+      if (surface && !(event.relatedTarget instanceof Node && surface.contains(event.relatedTarget))) {
+        resetTilt();
+      }
+    };
+
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerout", onExit);
+    document.addEventListener("pointercancel", resetTilt);
+    window.addEventListener("scroll", resetTilt, { passive: true });
+    window.addEventListener("blur", resetTilt);
+    pointerMotion.addEventListener("change", resetTilt);
+
+    return () => {
+      resetTilt();
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerout", onExit);
+      document.removeEventListener("pointercancel", resetTilt);
+      window.removeEventListener("scroll", resetTilt);
+      window.removeEventListener("blur", resetTilt);
+      pointerMotion.removeEventListener("change", resetTilt);
     };
   }, []);
 

@@ -40,7 +40,7 @@ function PortraitPlate() {
             alt="Frames by Fotek — portret"
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
+            className="portrait-parallax object-cover"
           />
           <span
             aria-hidden="true"
@@ -92,7 +92,7 @@ function PortraitPlate() {
 
         <span className="absolute inset-0 grid place-items-center">
           <span
-            className="font-mono text-[clamp(4.5rem,11vw,7.5rem)] font-medium leading-none tracking-[-.12em] text-transparent"
+            className="studio-mark-parallax font-mono text-[clamp(4.5rem,11vw,7.5rem)] font-medium leading-none tracking-[-.12em] text-transparent"
             style={{ WebkitTextStroke: "1px rgba(245,245,247,.2)" }}
           >
             F/F
@@ -127,8 +127,10 @@ export function About() {
 
         <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28" data-reveal="scale">
-              <PortraitPlate />
+            <div className="lg:sticky lg:top-28">
+              <div data-reveal="mask">
+                <PortraitPlate />
+              </div>
             </div>
           </div>
 

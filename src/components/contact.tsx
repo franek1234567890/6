@@ -80,8 +80,9 @@ async function copyText(text: string): Promise<boolean> {
     // Brak zgody na schowek — spróbujemy metody awaryjnej niżej.
   }
 
+  const area = document.createElement("textarea");
+  const focused = document.activeElement;
   try {
-    const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.position = "fixed";
@@ -90,11 +91,12 @@ async function copyText(text: string): Promise<boolean> {
     area.style.opacity = "0";
     document.body.appendChild(area);
     area.select();
-    const copied = document.execCommand("copy");
-    area.remove();
-    return copied;
+    return document.execCommand("copy");
   } catch {
     return false;
+  } finally {
+    area.remove();
+    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
   }
 }
 
@@ -107,6 +109,7 @@ export function Contact() {
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const messageRef = useRef<HTMLPreElement>(null);
+  const sendingRef = useRef(false);
 
   const updateField =
     (field: FieldName) =>
@@ -127,6 +130,7 @@ export function Contact() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sendingRef.current) return;
 
     const nextErrors = validate(values);
     setErrors(nextErrors);
@@ -142,6 +146,7 @@ export function Contact() {
     const subject = `Zapytanie o współpracę — ${values.service}`;
 
     if (hasFormEndpoint) {
+      sendingRef.current = true;
       setStatus("sending");
       setErrorMessage("");
 
@@ -169,6 +174,8 @@ export function Contact() {
           "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.",
         );
         setStatus("error");
+      } finally {
+        sendingRef.current = false;
       }
       return;
     }
@@ -259,7 +266,7 @@ export function Contact() {
               href={hasEmail ? `mailto:${site.contact.email}` : "#kontakt-form"}
               className="btn btn-primary"
             >
-              {contactCopy.primaryCta}
+              {hasEmail ? contactCopy.primaryCta : "Przejdź do formularza"}
               <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4" />
             </a>
 
@@ -349,6 +356,7 @@ export function Contact() {
                     name="name"
                     type="text"
                     required
+                    disabled={status === "sending"}
                     autoComplete="name"
                     placeholder="np. Jan"
                     value={values.name}
@@ -373,6 +381,7 @@ export function Contact() {
                     name="email"
                     type="email"
                     required
+                    disabled={status === "sending"}
                     inputMode="email"
                     autoComplete="email"
                     placeholder="twoj@email.pl"
@@ -399,6 +408,7 @@ export function Contact() {
                     id="form-service"
                     name="service"
                     required
+                    disabled={status === "sending"}
                     value={values.service}
                     onChange={updateField("service")}
                     aria-invalid={errors.service ? "true" : undefined}
@@ -438,6 +448,7 @@ export function Contact() {
                   name="message"
                   rows={5}
                   required
+                  disabled={status === "sending"}
                   placeholder={contactCopy.messagePlaceholder}
                   value={values.message}
                   onChange={updateField("message")}
@@ -457,7 +468,11 @@ export function Contact() {
                 disabled={status === "sending"}
                 className="btn btn-primary mt-5 w-full"
               >
-                {status === "sending" ? "Wysyłanie…" : contactCopy.submit}
+                {status === "sending"
+                  ? "Wysyłanie…"
+                  : hasFormEndpoint
+                    ? contactCopy.submit
+                    : "Przygotuj wiadomość"}
                 <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4" />
               </button>
 

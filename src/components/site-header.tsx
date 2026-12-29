@@ -100,7 +100,7 @@ export function SiteHeader() {
 
   const openMenu = () => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog || dialog.open) return;
 
     setMenuOpen(true);
     setHidden(false);
@@ -114,12 +114,23 @@ export function SiteHeader() {
   };
 
   const onMenuClose = () => {
+    if (dialogRef.current?.open) return;
     setMenuOpen(false);
     setScrollLocked(false);
   };
 
   useEffect(() => {
-    return () => setScrollLocked(false);
+    const dialog = dialogRef.current;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) dialog?.close();
+    };
+
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      if (dialog?.open) setScrollLocked(false);
+    };
   }, []);
 
   return (

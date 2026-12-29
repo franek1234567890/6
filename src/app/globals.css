@@ -41,7 +41,7 @@
 
   /* Gdy JavaScript działa, płynnym przewijaniem zajmuje się Lenis.
      Natywny `scroll-behavior` dublowałby jego animację i powodował skoki. */
-  html:not(.js) {
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
 
@@ -188,10 +188,6 @@ html.lenis body {
     opacity 0.18s var(--ease-brand);
 }
 
-.btn:active {
-  transform: translateY(1px);
-}
-
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -223,15 +219,29 @@ html.lenis body {
 }
 
 .btn-arrow {
-  transition: transform 0.18s var(--ease-brand);
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-brand);
 }
 
-.btn:hover .btn-arrow {
-  transform: translateX(2px);
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:focus-visible .btn-arrow {
+    transform: translate(var(--arrow-x, 3px), var(--arrow-y, 0));
+  }
+
+  @media (hover: hover) {
+    .btn:hover .btn-arrow {
+      transform: translate(var(--arrow-x, 3px), var(--arrow-y, 0));
+    }
+  }
 }
 
-.btn:hover .btn-arrow-up {
-  transform: translate(2px, -2px);
+.btn-arrow-up {
+  --arrow-x: 2px;
+  --arrow-y: -2px;
 }
 
 .link-line {
@@ -292,6 +302,12 @@ select.field option {
   box-shadow: 0 0 0 1px var(--color-accent);
 }
 
+/* Klawiatura: wyraźny pierścień także na polach, bo `.field` zeruje outline. */
+.field:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
 .field[aria-invalid="true"] {
   border-color: #b45353;
 }
@@ -337,7 +353,6 @@ textarea.field {
   padding: 10px 14px;
   font-size: 0.8125rem;
   font-weight: 500;
-  transition: transform 0.2s var(--ease-brand);
 }
 
 .skip-link:focus-visible {
@@ -354,7 +369,7 @@ textarea.field {
     border-color 0.3s var(--ease-brand);
 }
 
-.site-header[data-hidden="true"] {
+.site-header[data-hidden="true"]:not(:has(:focus-visible)) {
   transform: translateY(-100%);
 }
 
@@ -393,61 +408,108 @@ textarea.field {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Scroll reveal — stan wyjściowy. Odsłania MotionProvider (WAAPI).
-   ───────────────────────────────────────────────────────────────────────── */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal]:not([data-revealed]) {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-
-  .js [data-reveal="fade"]:not([data-revealed]) {
-    transform: none;
-  }
-
-  .js [data-reveal="scale"]:not([data-revealed]) {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
    Hero entrance
    ───────────────────────────────────────────────────────────────────────── */
 .hero-clip {
   display: block;
-  overflow: hidden;
   padding-block: 0.04em;
+}
+
+.hero-rise {
+  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-rise {
-    display: block;
-    animation: hero-rise 0.6s var(--ease-brand) both;
+    animation: hero-rise 0.48s var(--ease-brand) backwards;
   }
 
   .hero-fade {
-    animation: hero-fade 0.5s var(--ease-brand) both;
+    animation: hero-fade 0.42s var(--ease-brand) backwards;
+  }
+
+  .hero-workspace {
+    animation: workspace-in 0.52s var(--ease-brand) backwards;
   }
 }
 
 @keyframes hero-rise {
   from {
-    transform: translate3d(0, 110%, 0);
+    opacity: 0.68;
+    transform: translateY(10px);
   }
   to {
-    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    transform: none;
   }
 }
 
 @keyframes hero-fade {
   from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    opacity: 0.45;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
+  }
+}
+
+@keyframes workspace-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .portrait-parallax,
+    .studio-mark-parallax {
+      animation: portrait-drift linear both;
+      animation-timeline: view();
+    }
+
+    .portrait-parallax {
+      --portrait-scale: 1.06;
+    }
+  }
+}
+
+@keyframes portrait-drift {
+  from { transform: translateY(-10px) scale(var(--portrait-scale, 1)); }
+  to { transform: translateY(10px) scale(var(--portrait-scale, 1)); }
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tool-surface {
+    transform: perspective(760px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.24s var(--ease-brand);
+  }
+
+  .tool-mark {
+    display: block;
+    transform: translateZ(14px);
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-thumbnail {
+    transform: perspective(760px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg)) scale(var(--work-zoom, 1));
+    transition: transform 0.34s var(--ease-brand);
+  }
+
+  .work-card:focus-visible {
+    --work-zoom: 1.04;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover {
+      --work-zoom: 1.08;
+    }
   }
 }
 
@@ -650,17 +712,49 @@ textarea.field {
 
 .dialog::backdrop {
   background: rgba(5, 5, 7, 0.8);
-  backdrop-filter: blur(8px);
 }
 
-.dialog[open] {
-  animation: dialog-in 0.28s var(--ease-brand);
+.project-gallery {
+  margin-block-start: 5dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: dialog-in 0.28s var(--ease-brand);
+  }
+
+  .dialog[open]::backdrop {
+    animation: backdrop-in 0.22s ease-out;
+  }
+
+  .project-content[data-direction="-1"] {
+    --project-offset: -12px;
+  }
+
+  .project-content[data-direction="1"] {
+    --project-offset: 12px;
+  }
+
+  .project-content:not([data-direction="0"]) {
+    animation: project-in 0.24s var(--ease-brand);
+  }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+
+@keyframes project-in {
+  from {
+    opacity: 0.35;
+    transform: translateX(var(--project-offset, 0px));
+  }
 }
 
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -720,10 +814,10 @@ textarea.field {
 }
 
 .editor-tile {
+  pointer-events: none;
   outline: 1px solid transparent;
   outline-offset: -1px;
   transition:
-    filter 0.18s var(--ease-brand),
     outline-color 0.18s var(--ease-brand),
     border-color 0.18s var(--ease-brand),
     background-color 0.18s var(--ease-brand);
@@ -733,29 +827,30 @@ textarea.field {
   transition: color 0.18s var(--ease-brand);
 }
 
-.editor-window[data-anim="true"]
-  .editor-timeline-clip[data-active="true"]
-  .editor-tile {
+.editor-timeline-clip[data-active="true"] .editor-tile {
   border-color: rgba(245, 245, 247, 0.42);
   background-color: rgba(245, 245, 247, 0.07);
   outline-color: rgba(245, 245, 247, 0.28);
 }
 
-/* Hover musi wygrywać także z aktywnym klipem, stąd ten sam poziom specyficzności.
-   Animacja kafelka zatrzymuje się pod kursorem, żeby podświetlenie było stabilne. */
-.editor-tile:hover,
-.editor-window[data-anim="true"]
-  .editor-timeline-clip:hover
-  .editor-tile {
+.editor-window[data-paused="true"] :is(.editor-tile, .editor-wave-bar, [data-on="true"]) {
   animation-play-state: paused;
-  filter: brightness(1.32) saturate(1.12);
-  border-color: rgba(245, 245, 247, 0.62);
-  background-color: rgba(245, 245, 247, 0.16);
-  outline-color: rgba(245, 245, 247, 0.72);
 }
 
-.editor-tile:hover .editor-clip-label {
-  color: var(--color-paper);
+@media (hover: hover) {
+  .editor-timeline-clip:hover :is(.editor-tile, .editor-wave-bar) {
+    animation-play-state: paused;
+  }
+
+  .editor-timeline-clip:hover .editor-tile {
+    border-color: rgba(245, 245, 247, 0.62);
+    background-color: rgba(245, 245, 247, 0.16);
+    outline-color: rgba(245, 245, 247, 0.72);
+  }
+
+  .editor-timeline-clip:hover .editor-clip-label {
+    color: var(--color-paper);
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -798,5 +893,15 @@ textarea.field {
   .hero-fade {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  /* Linia procesu nie ma się „wypełniać” scrollem, gdy ruch jest wyłączony:
+     pokazujemy ją domkniętą od razu. */
+  .process-fill-h {
+    transform: scaleX(1) !important;
+  }
+
+  .process-fill-v {
+    transform: scaleY(1) !important;
   }
 }

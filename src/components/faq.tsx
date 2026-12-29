@@ -65,7 +65,9 @@ export function Faq() {
                       id={questionId}
                       aria-expanded={open}
                       aria-controls={answerId}
-                      onClick={() => setOpenIndex(open ? null : index)}
+                      onClick={() =>
+                        setOpenIndex((current) => (current === index ? null : index))
+                      }
                       className="group flex w-full items-start justify-between gap-6 py-5 text-left sm:py-6"
                     >
                       <span className="flex items-baseline gap-4">
@@ -104,6 +106,7 @@ export function Faq() {
                     aria-labelledby={questionId}
                     className="faq-panel"
                     data-open={open}
+                    inert={!open}
                   >
                     <div>
                       <p className="max-w-[60ch] pb-6 pl-[52px] pr-10 text-sm leading-relaxed text-muted sm:text-[15px]">

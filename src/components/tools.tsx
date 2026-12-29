@@ -24,14 +24,14 @@ export function Tools() {
             <li
               key={tool.id}
               data-reveal
+              data-tilt
               style={revealDelay(Math.min(index, 5) * 60)}
-              className="rounded-[14px] border border-line bg-ink-2"
             >
-              <div className="flex flex-col gap-8 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+              <div className="tool-surface flex h-full flex-col gap-8 rounded-[14px] border border-line bg-ink-2 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
                 <div className="flex items-start gap-5">
                   <span
                     aria-hidden="true"
-                    className="font-mono text-[clamp(4.25rem,9vw,7rem)] font-medium leading-[.8] tracking-[-.04em] text-accent"
+                    className="tool-mark font-mono text-[clamp(4.25rem,9vw,7rem)] font-medium leading-[.8] tracking-[-.04em] text-accent"
                   >
                     {tool.short}
                   </span>
