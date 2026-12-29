@@ -144,8 +144,15 @@ function TimelineClip({ clip, row, rows }: { clip: PositionedClip; row: number; 
   return (
     <div
       data-at={popDelay(clip.start)}
-      className="absolute z-[1]"
-      style={{ left: `${left}%`, width: `${width}%`, top: `${(row / rows) * 100}%`, height: `${100 / rows}%` }}
+      data-clip-start={clip.start}
+      data-clip-end={clip.end}
+      className="editor-timeline-clip absolute z-[1]"
+      style={{
+        left: `${left}%`,
+        width: `${width}%`,
+        top: `${(row / rows) * 100}%`,
+        height: `${100 / rows}%`,
+      }}
     >
       {tone === "audio" ? (
         <div className="editor-tile flex h-full items-center gap-px overflow-hidden rounded-[4px] border border-line-soft bg-ink px-1.5">
@@ -202,6 +209,18 @@ export function HeroEditor() {
       root.querySelectorAll<HTMLElement>("[data-tc-short]"),
     );
     const activeClipEl = root.querySelector<HTMLElement>("[data-active-clip]");
+    const timelineClips = Array.from(
+      root.querySelectorAll<HTMLElement>(".editor-timeline-clip"),
+    )
+      .map((el) => ({
+        el,
+        start: Number(el.dataset.clipStart),
+        end: Number(el.dataset.clipEnd),
+      }))
+      .filter(
+        ({ start, end }) =>
+          Number.isFinite(start) && Number.isFinite(end) && end > start,
+      );
 
     let laneWidth = lane.getBoundingClientRect().width;
     const resizeObserver = new ResizeObserver((entries) => {
@@ -239,6 +258,12 @@ export function HeroEditor() {
         if (event.el.dataset.on !== on) event.el.dataset.on = on;
       }
 
+      for (const clip of timelineClips) {
+        const active =
+          timeSeconds >= clip.start && timeSeconds < clip.end ? "true" : "false";
+        if (clip.el.dataset.active !== active) clip.el.dataset.active = active;
+      }
+
       const full = timecode(frames);
       if (full !== lastFull) {
         lastFull = full;
@@ -269,6 +294,7 @@ export function HeroEditor() {
       delete root.dataset.anim;
       playhead.style.removeProperty("transform");
       for (const event of popEvents) delete event.el.dataset.on;
+      for (const clip of timelineClips) delete clip.el.dataset.active;
       for (const el of fullTimecodes) el.textContent = STATIC_FULL;
       for (const el of shortTimecodes) el.textContent = STATIC_SHORT;
       if (activeClipEl) activeClipEl.textContent = STATIC_ACTIVE;
@@ -296,6 +322,7 @@ export function HeroEditor() {
       delete root.dataset.anim;
       playhead.style.removeProperty("transform");
       for (const event of popEvents) delete event.el.dataset.on;
+      for (const clip of timelineClips) delete clip.el.dataset.active;
     };
   }, []);
 
@@ -486,13 +513,12 @@ export function HeroEditor() {
                   key={seconds}
                   data-at={popDelay(seconds)}
                   data-kind="line"
-                  className="pointer-events-none absolute inset-y-0 z-0 w-px"
+                  className="pointer-events-none absolute top-[18px] z-0 h-0 w-0"
                   style={{
                     left: `${(seconds / TIMELINE_SECONDS) * 100}%`,
                   }}
                 >
-                  <span className="absolute inset-y-0 left-0 w-px bg-[rgba(226,170,238,0.32)]" />
-                  <span className="absolute left-1/2 top-[15px] size-[6px] -translate-x-1/2 rotate-45 rounded-[1px] bg-[#e2aaee]" />
+                  <span className="absolute left-0 top-0 size-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e2aaee]" />
                 </div>
               ))}
 

@@ -536,7 +536,9 @@ textarea.field {
     outline-offset: -1px;
     transition:
       filter 0.18s var(--ease-brand),
-      outline-color 0.18s var(--ease-brand);
+      outline-color 0.18s var(--ease-brand),
+      border-color 0.18s var(--ease-brand),
+      background-color 0.18s var(--ease-brand);
   }
 
   .editor-tile:hover {
@@ -782,6 +784,16 @@ textarea.field {
   -webkit-text-stroke-color: transparent;
 }
 
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editor-window[data-anim="true"]
+    .editor-timeline-clip[data-active="true"]
+    .editor-tile {
+    border-color: rgba(245, 245, 247, 0.42);
+    background-color: rgba(245, 245, 247, 0.07);
+    outline-color: rgba(245, 245, 247, 0.28);
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
