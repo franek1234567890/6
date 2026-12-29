@@ -6,8 +6,8 @@ export function Hero() {
   return (
     <section id="start" className="relative pt-[72px]">
       <div className="shell flex min-h-[calc(100svh-72px)] flex-col justify-center py-14 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 lg:col-span-7">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,660px)_minmax(0,1fr)]">
+          <div className="min-w-0 lg:col-span-7 xl:col-span-1">
             <p
               className="hero-fade flex items-center gap-2.5 font-mono text-[11px] tracking-[.02em] text-muted"
               style={{ animationDelay: "0.05s" }}
@@ -58,7 +58,7 @@ export function Hero() {
           </div>
 
           <div
-            className="hero-fade min-w-0 lg:col-span-5 lg:-mr-4 xl:-mr-8"
+            className="hero-fade min-w-0 lg:col-span-5 xl:col-span-1 lg:-mr-4 xl:-mr-8"
             style={{ animationDelay: "0.26s" }}
           >
             <HeroEditor />
