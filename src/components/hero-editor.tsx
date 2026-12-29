@@ -422,8 +422,8 @@ export function HeroEditor() {
               <div className="relative aspect-video overflow-hidden rounded-[4px] bg-ink ring-1 ring-line-soft">
                 <video
                   ref={videoRef}
-                  src="/works/orbita-3d.mp4"
-                  poster="/works/orbita-3d.jpg"
+                  src="/works/orbita-violet.mp4"
+                  poster="/works/orbita-violet.jpg"
                   muted
                   loop
                   playsInline
