@@ -64,24 +64,24 @@ export default function PrivacyPolicyPage() {
         <div className="shell flex h-[72px] items-center justify-between gap-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-3"
+            className="inline-flex items-center gap-4"
             aria-label="FRAMES BY FOTEK — strona główna"
           >
             <span
               aria-hidden="true"
               className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line"
             >
-              <span className="font-mono text-[11px] text-paper">F/F</span>
+              <span className="font-mono text-caption text-paper">F/F</span>
               <span className="absolute -right-px -top-px size-1 bg-accent" />
             </span>
-            <span className="text-[13px] font-medium tracking-[.02em] text-paper">
+            <span className="text-caption font-medium tracking-[.02em] text-paper">
               FRAMES <span className="text-dim">BY</span> FOTEK
             </span>
           </Link>
 
           <Link
             href="/"
-            className="link-line inline-flex items-center gap-2 text-sm text-muted"
+            className="link-line inline-flex items-center gap-2 text-copy text-muted"
           >
             Wróć na stronę
             <ArrowRightIcon className="size-4" />
@@ -95,16 +95,16 @@ export default function PrivacyPolicyPage() {
         className="shell pb-24 pt-14 focus:outline-none sm:pt-20"
       >
         <div className="max-w-3xl">
-          <p className="flex items-center gap-3">
+          <p className="flex items-center gap-4">
             <span className="frame-index">DOK</span>
             <span className="label">Dokument</span>
           </p>
 
-          <h1 className="display mt-6 text-[clamp(2.4rem,6vw,4rem)]">
+          <h1 className="display mt-6 type-section">
             Polityka prywatności
           </h1>
 
-          <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted">
+          <p className="mt-6 max-w-[58ch] text-copy text-muted">
             Poniżej znajdziesz informacje o tym, jakie dane zbiera strona,
             w jakim celu są wykorzystywane i jak możesz zarządzać swoimi
             prawami.
@@ -113,8 +113,8 @@ export default function PrivacyPolicyPage() {
           <div className="mt-12 space-y-10">
             {sections.map((section, index) => (
               <section key={section.title}>
-                <h2 className="flex items-baseline gap-4 border-t border-line pt-5 text-lg font-medium text-paper">
-                  <span className="w-9 shrink-0 font-mono text-xs text-dim tabular-nums">
+                <h2 className="flex items-baseline gap-4 border-t border-line pt-6 text-copy font-medium text-paper">
+                  <span className="w-10 shrink-0 font-mono text-caption text-dim tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {section.title}
@@ -122,7 +122,7 @@ export default function PrivacyPolicyPage() {
                 {section.body.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="mt-3 max-w-[64ch] pl-[52px] text-sm leading-relaxed text-muted"
+                    className="mt-4 max-w-[64ch] pl-14 text-copy text-muted"
                   >
                     {paragraph}
                   </p>
@@ -131,7 +131,7 @@ export default function PrivacyPolicyPage() {
             ))}
           </div>
 
-          <p className="mt-12 border-t border-line pt-6 font-mono text-xs text-dim">
+          <p className="mt-12 border-t border-line pt-6 font-mono text-caption text-dim">
             Ostatnia aktualizacja: grudzień 2026
           </p>
         </div>

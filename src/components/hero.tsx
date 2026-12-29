@@ -9,16 +9,16 @@ export function Hero() {
         {/* Dwie kolumny dopiero od `xl`: przy 1024–1279 edytor miał 386 px
             szerokości i gubił panele (container queries), więc hero zostaje
             ułożone jedno pod drugim, a workspace zajmuje całą szerokość. */}
-        <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,660px)_minmax(0,1fr)] xl:gap-8">
+        <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,664px)_minmax(0,1fr)] xl:gap-8">
           <div className="min-w-0">
             <p
               className="hero-fade label flex items-center gap-2"
             >
-              <span aria-hidden="true" className="size-1.5 shrink-0 bg-accent" />
+              <span aria-hidden="true" className="size-1 shrink-0 bg-accent" />
               {hero.eyebrow}
             </p>
 
-            <h1 className="display mt-6 text-[clamp(2.1rem,10vw,5.5rem)]">
+            <h1 className="display mt-6 type-hero">
               {hero.lines.map((line, lineIndex) => (
                 <span className="hero-clip" key={lineIndex}>
                   <span
@@ -39,14 +39,14 @@ export function Hero() {
             </h1>
 
             <p
-              className="hero-fade mt-7 max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg"
+              className="hero-fade mt-8 max-w-[54ch] text-copy text-muted"
               style={{ animationDelay: "90ms" }}
             >
               {hero.lead}
             </p>
 
             <div
-              className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row"
+              className="hero-fade mt-8 flex flex-col gap-4 sm:flex-row"
               style={{ animationDelay: "135ms" }}
             >
               <a href={hero.primaryCta.href} className="btn btn-primary">
@@ -68,22 +68,22 @@ export function Hero() {
         </div>
 
         <div
-          className="hero-fade mt-14 border-t border-line pt-5 sm:mt-16"
+          className="hero-fade mt-14 border-t border-line pt-6 sm:mt-16"
           style={{ animationDelay: "175ms" }}
         >
           <div className="flex flex-wrap items-start justify-between gap-6">
-            <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">
+            <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-3">
               {hero.facts.map((fact) => (
                 <div key={fact.label}>
                   <dt className="label text-dim">{fact.label}</dt>
-                  <dd className="mt-1.5 text-sm text-paper">{fact.value}</dd>
+                  <dd className="mt-2 text-copy text-paper">{fact.value}</dd>
                 </div>
               ))}
             </dl>
 
             <a
               href="#portfolio"
-              className="group hidden items-center gap-2.5 self-center text-sm text-muted transition-colors hover:text-paper sm:flex"
+              className="group hidden items-center gap-2 self-center text-copy text-muted transition-colors hover:text-paper sm:flex"
             >
               Przewiń
               <ArrowDownIcon className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" />

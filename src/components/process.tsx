@@ -44,7 +44,7 @@ export function Process() {
 
         <ol
           ref={listRef}
-          className="relative mt-12 grid gap-9 sm:mt-16 lg:grid-cols-5 lg:gap-6"
+          className="relative mt-12 grid gap-8 sm:mt-16 lg:grid-cols-5 lg:gap-6"
         >
           {/* Pozioma oś — desktop */}
           <div
@@ -65,7 +65,7 @@ export function Process() {
           {processSteps.map((step, index) => (
             <li
               key={step.step}
-              className="relative pl-9 lg:pl-0 lg:pt-9"
+              className="relative pl-9 lg:pl-0 lg:pt-8"
               data-reveal
               style={revealDelay(Math.min(index, 5) * 60)}
             >
@@ -76,13 +76,13 @@ export function Process() {
                 <span className="size-[3px] rounded-full bg-accent" />
               </span>
 
-              <p className="font-mono text-xs text-dim tabular-nums">
+              <p className="font-mono text-caption text-dim tabular-nums">
                 {step.step}
               </p>
-              <h3 className="mt-2.5 text-xl font-medium text-paper sm:text-2xl">
+              <h3 className="mt-2 text-lead font-medium text-paper">
                 {step.title}
               </h3>
-              <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-muted">
+              <p className="mt-4 max-w-[32ch] text-copy text-muted">
                 {step.description}
               </p>
             </li>

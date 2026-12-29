@@ -34,7 +34,7 @@ function PortraitPlate() {
   if (portrait) {
     return (
       <figure className="relative mx-auto max-w-[22rem] lg:mx-0 lg:max-w-none">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-ink-2">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-ink-2">
           <Image
             src={portrait}
             alt="Frames by Fotek — portret"
@@ -44,22 +44,22 @@ function PortraitPlate() {
           />
           <span
             aria-hidden="true"
-            className="absolute left-4 top-4 z-10 size-2.5 border-l border-t border-white/50"
+            className="absolute left-4 top-4 z-10 size-2 border-l border-t border-white/50"
           />
           <span
             aria-hidden="true"
-            className="absolute right-4 top-4 z-10 size-2.5 border-r border-t border-white/50"
+            className="absolute right-4 top-4 z-10 size-2 border-r border-t border-white/50"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-4 left-4 z-10 size-2.5 border-b border-l border-white/50"
+            className="absolute bottom-4 left-4 z-10 size-2 border-b border-l border-white/50"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-4 right-4 z-10 size-2.5 border-b border-r border-white/50"
+            className="absolute bottom-4 right-4 z-10 size-2 border-b border-r border-white/50"
           />
         </div>
-        <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-dim">
+        <figcaption className="mt-4 flex items-center justify-between font-mono text-caption text-dim">
           <span>Kadr 01 — portret</span>
           <span className="tabular-nums">F/F</span>
         </figcaption>
@@ -71,7 +71,7 @@ function PortraitPlate() {
     <figure className="relative mx-auto max-w-[22rem] lg:mx-0 lg:max-w-none">
       <div
         aria-hidden="true"
-        className="relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-ink-2"
+        className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-ink-2"
       >
         <div className="absolute inset-y-0 left-1/3 w-px bg-white/[.04]" />
         <div className="absolute inset-y-0 left-2/3 w-px bg-white/[.04]" />
@@ -83,28 +83,28 @@ function PortraitPlate() {
         <span className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/25" />
         <span className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/25" />
 
-        <span className="absolute left-8 top-5 font-mono text-xs text-dim">
+        <span className="absolute left-8 top-5 font-mono text-caption text-dim">
           FRAMES BY FOTEK
         </span>
-        <span className="absolute right-8 top-5 font-mono text-xs text-dim tabular-nums">
+        <span className="absolute right-8 top-5 font-mono text-caption text-dim tabular-nums">
           25 fps
         </span>
 
         <span className="absolute inset-0 grid place-items-center">
           <span
-            className="studio-mark-parallax font-mono text-[clamp(4.5rem,11vw,7.5rem)] font-medium leading-none tracking-[-.12em] text-transparent"
+            className="font-mono type-mark font-medium leading-none tracking-[-.12em] text-transparent"
             style={{ WebkitTextStroke: "1px rgba(245,245,247,.2)" }}
           >
             F/F
           </span>
         </span>
 
-        <span className="absolute bottom-5 left-5 flex items-center gap-2 font-mono text-xs text-muted">
-          <span className="size-1.5 bg-accent" />
+        <span className="absolute bottom-5 left-5 flex items-center gap-2 font-mono text-caption text-muted">
+          <span className="size-1 bg-accent" />
           Montaż · Motion · Content
         </span>
       </div>
-      <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-dim">
+      <figcaption className="mt-4 flex items-center justify-between font-mono text-caption text-dim">
         <span>Kadr 01 — znak studia</span>
         <span className="tabular-nums">F/F</span>
       </figcaption>
@@ -136,17 +136,17 @@ export function About() {
 
           <div className="lg:col-span-6 lg:col-start-7">
             <p
-              className="max-w-[40ch] text-xl leading-[1.5] text-paper sm:text-2xl"
+              className="max-w-[40ch] text-lead text-paper"
               data-reveal
             >
               {lead}
             </p>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-8 space-y-5">
               {rest.map((paragraph, index) => (
                 <p
                   key={paragraph}
-                  className="max-w-[56ch] text-base leading-relaxed text-muted"
+                  className="max-w-[56ch] text-copy text-muted"
                   data-reveal
                   style={revealDelay(80 + index * 60)}
                 >
@@ -160,13 +160,13 @@ export function About() {
               data-reveal
               style={revealDelay(160)}
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <span
                   aria-hidden="true"
                   className="h-8 w-px bg-accent"
                 />
                 <div>
-                  <p className="text-sm font-medium text-paper">
+                  <p className="text-copy font-medium text-paper">
                     {about.signature}
                   </p>
                   <p className="label mt-0.5 text-dim">
@@ -177,7 +177,7 @@ export function About() {
 
               <a
                 href="#narzedzia"
-                className="link-line group inline-flex items-center gap-2 text-sm text-paper"
+                className="link-line group inline-flex items-center gap-2 text-copy text-paper"
               >
                 Premiere Pro · After Effects
                 <ArrowUpRightIcon className="size-4 text-muted" />
@@ -188,7 +188,7 @@ export function About() {
               {about.facts.map((fact) => (
                 <div key={fact.label} data-reveal>
                   <dt className="label text-dim">{fact.label}</dt>
-                  <dd className="mt-1.5 text-sm leading-snug text-paper">
+                  <dd className="mt-2 text-copy text-paper">
                     {fact.value}
                   </dd>
                 </div>

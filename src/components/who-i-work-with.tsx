@@ -36,15 +36,15 @@ export function WhoIWorkWith() {
               data-reveal
               style={revealDelay(Math.min(index, 5) * 60)}
             >
-              <span className="font-mono text-xs text-dim tabular-nums">
+              <span className="font-mono text-caption text-dim tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
 
-              <h3 className="mt-6 text-xl font-medium text-paper sm:text-2xl">
+              <h3 className="mt-6 text-lead font-medium text-paper">
                 {audience.title}
               </h3>
 
-              <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-muted">
+              <p className="mt-4 max-w-[44ch] text-copy text-muted">
                 {audience.description}
               </p>
             </li>

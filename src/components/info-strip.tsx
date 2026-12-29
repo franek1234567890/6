@@ -7,7 +7,7 @@ import { infoStripItems } from "../lib/content/hero";
 export function InfoStrip() {
   return (
     <div className="border-y border-line bg-ink-2">
-      <ul className="shell flex flex-wrap items-center gap-x-4 gap-y-2 py-4 font-mono text-xs text-muted">
+      <ul className="shell flex flex-wrap items-center gap-x-4 gap-y-2 py-4 font-mono text-caption text-muted">
         {infoStripItems.map((item, index) => (
           <li key={item} className="flex items-center gap-4">
             {index > 0 ? (

@@ -220,7 +220,7 @@ export function Contact() {
             className="flex items-center justify-between gap-6 border-t border-line pt-4"
             data-reveal="fade"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <span className="frame-index">09</span>
               <span className="label">{contactCopy.label}</span>
             </div>
@@ -233,7 +233,7 @@ export function Contact() {
           </div>
 
           <h2
-            className="display mt-8 text-[clamp(2.5rem,5.6vw,4.5rem)]"
+            className="display mt-8 type-section"
             data-reveal
           >
             ZRÓBMY COŚ
@@ -242,7 +242,7 @@ export function Contact() {
           </h2>
 
           <p
-            className="mt-7 text-2xl font-medium text-paper sm:text-3xl"
+            className="mt-8 text-lead font-medium text-paper sm:text-heading"
             data-reveal
             style={revealDelay(60)}
           >
@@ -250,7 +250,7 @@ export function Contact() {
           </p>
 
           <p
-            className="mt-4 max-w-[48ch] text-base leading-relaxed text-muted"
+            className="mt-4 max-w-[48ch] text-copy text-muted"
             data-reveal
             style={revealDelay(110)}
           >
@@ -258,7 +258,7 @@ export function Contact() {
           </p>
 
           <div
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            className="mt-8 flex flex-col gap-4 sm:flex-row"
             data-reveal
             style={revealDelay(160)}
           >
@@ -294,7 +294,7 @@ export function Contact() {
                 <dd className="mt-2">
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="link-line break-all text-base text-paper"
+                    className="link-line break-all text-copy text-paper"
                   >
                     {site.contact.email}
                   </a>
@@ -310,7 +310,7 @@ export function Contact() {
                     href={site.contact.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-line inline-flex items-center gap-1.5 break-all text-base text-paper"
+                    className="link-line inline-flex items-center gap-1 break-all text-copy text-paper"
                   >
                     {site.contact.instagramHandle}
                     <ArrowUpRightIcon className="size-4 text-muted" />
@@ -321,7 +321,7 @@ export function Contact() {
 
             <div>
               <dt className="label text-dim">Tryb pracy</dt>
-              <dd className="mt-2 text-sm text-paper">{site.contact.location}</dd>
+              <dd className="mt-2 text-copy text-paper">{site.contact.location}</dd>
             </div>
           </dl>
         </div>
@@ -329,14 +329,14 @@ export function Contact() {
         <div className="lg:col-span-6">
           <div
             id="kontakt-form"
-            className="scroll-mt-28 rounded-[14px] border border-line bg-ink-2 p-6 sm:p-8"
+            className="scroll-mt-28 rounded-2xl border border-line bg-ink-2 p-6 sm:p-8"
             data-reveal
             style={revealDelay(120)}
           >
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="label text-dim">Formularz</p>
-                <h3 className="mt-2 text-xl font-medium text-paper">
+                <h3 className="mt-2 text-lead font-medium text-paper">
                   {contactCopy.formTitle}
                 </h3>
               </div>
@@ -466,7 +466,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="btn btn-primary mt-5 w-full"
+                className="btn btn-primary mt-6 w-full"
               >
                 {status === "sending"
                   ? "Wysyłanie…"
@@ -476,7 +476,7 @@ export function Contact() {
                 <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4" />
               </button>
 
-              <p className="mt-4 text-xs leading-relaxed text-dim">
+              <p className="mt-4 text-caption text-dim">
                 {hasFormEndpoint
                   ? contactCopy.formNote
                   : "Formularz nie wysyła danych automatycznie. Po kliknięciu przygotuje treść wiadomości, którą skopiujesz i wyślesz wybranym kanałem."}{" "}
@@ -491,19 +491,19 @@ export function Contact() {
 
               <div aria-live="polite" aria-atomic="true">
                 {status === "prepared" ? (
-                  <div className="mt-5 rounded-[10px] border border-line bg-surface/50 p-4 sm:p-5">
-                    <p className="flex items-center gap-2 text-sm font-medium text-paper">
+                  <div className="mt-6 rounded-lg border border-line bg-surface/50 p-4 sm:p-5">
+                    <p className="flex items-center gap-2 text-copy font-medium text-paper">
                       <CheckIcon className="size-4 shrink-0 text-accent" />
                       Wiadomość gotowa do wysłania
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-muted">
+                    <p className="mt-2 text-caption text-muted">
                       Skopiuj poniższą treść i wyślij ją wybranym kanałem.
                       Formularz nie przekazał jej nigdzie automatycznie.
                     </p>
 
                     <pre
                       ref={messageRef}
-                      className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[8px] border border-line bg-ink p-4 font-mono text-xs leading-relaxed text-muted"
+                      className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line bg-ink p-4 font-mono text-caption text-muted"
                     >
                       {preparedText}
                     </pre>
@@ -545,7 +545,7 @@ export function Contact() {
                     </div>
 
                     {copyState === "fail" ? (
-                      <p className="mt-3 text-xs leading-relaxed text-danger">
+                      <p className="mt-4 text-caption text-danger">
                         Nie udało się skopiować automatycznie. Treść powyżej
                         została zaznaczona — skopiuj ją skrótem Ctrl/Cmd + C.
                       </p>
@@ -556,7 +556,7 @@ export function Contact() {
                 {status === "sent" ? (
                   <div
                     role="status"
-                    className="mt-5 rounded-[10px] border border-line bg-surface/50 p-4 text-sm leading-relaxed text-paper sm:p-5"
+                    className="mt-6 rounded-lg border border-line bg-surface/50 p-4 text-copy text-paper sm:p-6"
                   >
                     Wiadomość została wysłana. Odezwę się najszybciej, jak to
                     możliwe.
@@ -566,7 +566,7 @@ export function Contact() {
                 {status === "error" ? (
                   <div
                     role="alert"
-                    className="mt-5 rounded-[10px] border border-danger/40 bg-danger/[.08] p-4 text-sm leading-relaxed text-danger sm:p-5"
+                    className="mt-6 rounded-lg border border-danger/40 bg-danger/[.08] p-4 text-copy text-danger sm:p-5"
                   >
                     {errorMessage}
                   </div>

@@ -19,7 +19,7 @@ export function Tools() {
           meta="02 programy"
         />
 
-        <ul className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2 lg:gap-5">
+        <ul className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2 lg:gap-6">
           {tools.map((tool, index) => (
             <li
               key={tool.id}
@@ -27,11 +27,11 @@ export function Tools() {
               data-tilt
               style={revealDelay(Math.min(index, 5) * 60)}
             >
-              <div className="tool-surface flex h-full flex-col gap-8 rounded-[14px] border border-line bg-ink-2 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-                <div className="flex items-start gap-5">
+              <div className="tool-surface flex h-full flex-col gap-8 rounded-2xl border border-line bg-ink-2 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+                <div className="flex items-start gap-6">
                   <span
                     aria-hidden="true"
-                    className="tool-mark font-mono text-[clamp(4.25rem,9vw,7rem)] font-medium leading-[.8] tracking-[-.04em] text-accent"
+                    className="tool-mark font-mono type-mark font-medium leading-[.8] tracking-[-.04em] text-accent"
                   >
                     {tool.short}
                   </span>
@@ -45,13 +45,13 @@ export function Tools() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-medium text-paper sm:text-2xl">
+                  <h3 className="mt-4 text-lead font-medium text-paper">
                     {tool.name}
                   </h3>
-                  <p className="mt-1.5 font-mono text-xs text-muted">
+                  <p className="mt-2 font-mono text-caption text-muted">
                     {tool.role}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted">
+                  <p className="mt-4 text-copy text-muted">
                     {tool.description}
                   </p>
                 </div>

@@ -21,17 +21,17 @@ function BrandMark({ onClick }: { onClick?: () => void }) {
     <a
       href="#start"
       onClick={onClick}
-      className="group flex items-center gap-3"
+      className="group flex items-center gap-4"
       aria-label="FRAMES BY FOTEK — początek strony"
     >
       <span
         aria-hidden="true"
         className="relative grid h-8 w-8 place-items-center rounded-[4px] border border-line transition-colors duration-200 group-hover:border-line-strong"
       >
-        <span className="font-mono text-[11px] text-paper">F/F</span>
+        <span className="font-mono text-caption text-paper">F/F</span>
         <span className="absolute -right-px -top-px size-1 bg-accent" />
       </span>
-      <span className="text-[13px] font-medium tracking-[.02em] text-paper">
+      <span className="text-caption font-medium tracking-[.02em] text-paper">
         FRAMES <span className="text-dim">BY</span> FOTEK
       </span>
     </a>
@@ -177,7 +177,7 @@ export function SiteHeader() {
             aria-label="Otwórz menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-line text-paper transition-colors hover:border-line-strong hover:bg-surface lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-paper transition-colors hover:border-line-strong hover:bg-surface lg:hidden"
           >
             <MenuToggle open={menuOpen} />
           </button>
@@ -195,14 +195,14 @@ export function SiteHeader() {
         }}
       >
         <div className="flex h-full flex-col">
-          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-[clamp(20px,4.5vw,64px)]">
+          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line page-gutter">
             <BrandMark onClick={closeMenu} />
             <button
               ref={closeButtonRef}
               type="button"
               onClick={closeMenu}
               aria-label="Zamknij menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-line text-paper transition-colors hover:border-line-strong hover:bg-surface"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-paper transition-colors hover:border-line-strong hover:bg-surface"
             >
               <MenuToggle open />
             </button>
@@ -210,7 +210,7 @@ export function SiteHeader() {
 
           <nav
             aria-label="Nawigacja mobilna"
-            className="flex-1 overflow-y-auto px-[clamp(20px,4.5vw,64px)] py-6"
+            className="flex-1 overflow-y-auto page-gutter py-6"
           >
             <ul>
               {navLinks.map((link, index) => (
@@ -222,14 +222,14 @@ export function SiteHeader() {
                     className="group flex items-center justify-between gap-4 py-4 text-paper"
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="w-9 font-mono text-xs text-dim tabular-nums">
+                      <span className="w-10 font-mono text-caption text-dim tabular-nums">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[clamp(1.75rem,7vw,2.25rem)] font-medium tracking-[-.02em] transition-colors duration-200 group-hover:text-paper">
+                      <span className="text-lead sm:text-heading font-medium tracking-[-.02em] transition-colors duration-200 group-hover:text-paper">
                         {link.label}
                       </span>
                     </span>
-                    <ArrowUpRightIcon className="size-5 shrink-0 text-dim transition-colors duration-200 group-hover:text-paper" />
+                    <ArrowUpRightIcon className="size-4 shrink-0 text-dim transition-colors duration-200 group-hover:text-paper" />
                   </a>
                 </li>
               ))}
@@ -247,13 +247,13 @@ export function SiteHeader() {
             </div>
           </nav>
 
-          <div className="shrink-0 border-t border-line px-[clamp(20px,4.5vw,64px)] py-5">
+          <div className="shrink-0 border-t border-line page-gutter py-6">
             <p className="label text-dim">Kontakt</p>
-            <div className="mt-3 flex flex-col gap-2">
+            <div className="mt-4 flex flex-col gap-2">
               {hasEmail ? (
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="link-line inline-flex w-fit items-center gap-2 text-sm text-paper"
+                  className="link-line inline-flex w-fit items-center gap-2 text-copy text-paper"
                 >
                   <MailIcon className="size-4 text-muted" />
                   {site.contact.email}
@@ -265,14 +265,14 @@ export function SiteHeader() {
                   href={site.contact.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="link-line inline-flex w-fit items-center gap-2 text-sm text-paper"
+                  className="link-line inline-flex w-fit items-center gap-2 text-copy text-paper"
                 >
                   <InstagramIcon className="size-4 text-muted" />
                   {site.contact.instagramHandle}
                 </a>
               ) : null}
 
-              <p className="text-sm text-muted">{site.contact.location}</p>
+              <p className="text-copy text-muted">{site.contact.location}</p>
             </div>
           </div>
         </div>

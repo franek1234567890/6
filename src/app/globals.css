@@ -18,6 +18,16 @@
   --color-accent: #a78bfa;
   --color-danger: #fca5a5;
 
+  /* Full steps use 8px. Captions and compact controls use the 4px half-step. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.5rem;
+  --text-lead: 1.5rem;
+  --text-lead--line-height: 2rem;
+  --text-heading: 2rem;
+  --text-heading--line-height: 2.5rem;
+
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -34,9 +44,39 @@
    ───────────────────────────────────────────────────────────────────────── */
 @layer base {
   html {
+    --page-gutter: 1rem;
+    --section-space: 4.5rem;
     scroll-padding-top: 96px;
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    html {
+      --page-gutter: 2rem;
+      --section-space: 5.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      --page-gutter: 2.5rem;
+      --section-space: 6rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    html {
+      --page-gutter: 3rem;
+      --section-space: 7rem;
+    }
+  }
+
+  @media (min-width: 96rem) {
+    html {
+      --page-gutter: 4rem;
+      --section-space: 8rem;
+    }
   }
 
   /* Gdy JavaScript działa, płynnym przewijaniem zajmuje się Lenis.
@@ -116,23 +156,78 @@ html.lenis body {
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+.shell,
+.page-gutter {
+  padding-inline: var(--page-gutter);
 }
 
 .section {
-  padding-block: clamp(80px, 9vw, 128px);
+  padding-block: var(--section-space);
 }
 
 .display {
   font-weight: 500;
   letter-spacing: -0.04em;
-  line-height: 0.94;
+  line-height: 1;
+}
+
+.type-hero,
+.type-section,
+.type-feature,
+.type-mark,
+.type-wordmark {
+  font-size: var(--type-size);
+}
+
+.type-hero,
+.type-section { --type-size: 2rem; }
+.type-feature,
+.type-wordmark { --type-size: 1.5rem; }
+.type-mark { --type-size: 4rem; }
+
+@media (min-width: 25rem) {
+  .type-hero,
+  .type-section { --type-size: 2.5rem; }
+  .type-wordmark { --type-size: 2rem; }
+}
+
+@media (min-width: 40rem) {
+  .type-hero { --type-size: 3.5rem; }
+  .type-section { --type-size: 3rem; }
+  .type-feature { --type-size: 2rem; }
+  .type-mark { --type-size: 5rem; }
+  .type-wordmark { --type-size: 3.5rem; }
+}
+
+@media (min-width: 48rem) {
+  .type-hero { --type-size: 4rem; }
+  .type-wordmark { --type-size: 4rem; }
+}
+
+@media (min-width: 64rem) {
+  .type-hero { --type-size: 5rem; }
+  .type-mark { --type-size: 6rem; }
+  .type-wordmark { --type-size: 5.5rem; }
+}
+
+@media (min-width: 80rem) {
+  .type-section { --type-size: 4rem; }
+  .type-feature { --type-size: 2.5rem; }
+  .type-mark { --type-size: 7rem; }
+  .type-wordmark { --type-size: 7rem; }
+}
+
+@media (min-width: 90rem) {
+  .type-hero { --type-size: 5.5rem; }
+  .type-wordmark { --type-size: 7.5rem; }
 }
 
 .label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.35;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
   letter-spacing: 0.01em;
   color: var(--color-muted);
 }
@@ -143,13 +238,13 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
+  min-width: 40px;
   height: 24px;
-  padding-inline: 6px;
+  padding-inline: 8px;
   border: 1px solid var(--color-line);
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   line-height: 1;
   letter-spacing: 0.01em;
   color: var(--color-muted);
@@ -172,10 +267,10 @@ html.lenis body {
   justify-content: center;
   gap: 0.5rem;
   height: 48px;
-  padding-inline: 20px;
+  padding-inline: 24px;
   border: 1px solid transparent;
   border-radius: 8px;
-  font-size: 0.875rem;
+  font-size: var(--text-copy);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1;
@@ -215,7 +310,7 @@ html.lenis body {
 .btn-sm {
   height: 40px;
   padding-inline: 16px;
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
 }
 
 .btn-arrow {
@@ -270,7 +365,7 @@ html.lenis body {
   background: transparent;
   color: var(--color-paper);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--text-copy);
   line-height: 1.5;
   transition:
     border-color 0.18s var(--ease-brand),
@@ -326,15 +421,15 @@ textarea.field {
   display: block;
   margin-bottom: 8px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.01em;
   color: var(--color-muted);
 }
 
 .field-error {
-  margin-top: 6px;
-  font-size: 0.75rem;
-  line-height: 1.4;
+  margin-top: 8px;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
   color: var(--color-danger);
 }
 
@@ -350,8 +445,8 @@ textarea.field {
   border-radius: 8px;
   background: var(--color-accent);
   color: var(--color-ink);
-  padding: 10px 14px;
-  font-size: 0.8125rem;
+  padding: 8px 16px;
+  font-size: var(--text-caption);
   font-weight: 500;
 }
 
@@ -375,8 +470,8 @@ textarea.field {
 
 .nav-link {
   position: relative;
-  padding-block: 6px;
-  font-size: 0.8125rem;
+  padding-block: 8px;
+  font-size: var(--text-caption);
   color: var(--color-muted);
   transition: color 0.2s var(--ease-brand);
 }
@@ -464,21 +559,16 @@ textarea.field {
 
 @supports (animation-timeline: view()) {
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    .portrait-parallax,
-    .studio-mark-parallax {
+    .portrait-parallax {
       animation: portrait-drift linear both;
       animation-timeline: view();
-    }
-
-    .portrait-parallax {
-      --portrait-scale: 1.06;
     }
   }
 }
 
 @keyframes portrait-drift {
-  from { transform: translateY(-10px) scale(var(--portrait-scale, 1)); }
-  to { transform: translateY(10px) scale(var(--portrait-scale, 1)); }
+  from { transform: translateY(-8px) scale(1.06); }
+  to { transform: translateY(8px) scale(1.06); }
 }
 
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {

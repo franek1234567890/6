@@ -48,12 +48,10 @@ export const worksCopy = {
   title: "Wybrane realizacje",
   description:
     "Każdy projekt to inne wyzwanie, pomysł i historia. Zobacz wybrane realizacje montażu i tworzenia materiałów wideo.",
-  emptyLabel: "W przygotowaniu",
-  emptyTitle: "Pierwsze realizacje pojawią się tutaj",
+  emptyTitle: "Realizacje w przygotowaniu",
   emptyText:
-    "Pracuję nad projektami, które trafią do tego miejsca. Masz własny materiał? Opisz, jakiego montażu potrzebujesz.",
+    "Masz własny materiał? Opisz, jakiego montażu potrzebujesz.",
   emptyCta: "Opisz projekt",
-  emptyMeta: "Formaty: Reels, Shorts, dłuższe formy, motion design",
 } as const;
 
 export const servicesCopy = {

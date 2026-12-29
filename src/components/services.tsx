@@ -34,28 +34,28 @@ export function Services() {
                 data-reveal
                 style={revealDelay(Math.min(index, 5) * 60)}
               >
-                <div className="-mx-3 grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-4 px-3 py-6 transition-colors duration-200 group-hover:bg-surface/40 sm:grid-cols-[2.25rem_1fr_auto] sm:gap-x-4">
-                  <span className="hidden pt-1.5 font-mono text-xs text-dim tabular-nums sm:block">
+                <div className="-mx-4 grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-4 px-4 py-6 transition-colors duration-200 group-hover:bg-surface/40 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-x-4">
+                  <span className="hidden pt-1 font-mono text-caption text-dim tabular-nums sm:block">
                     {service.index}
                   </span>
 
                   <div>
-                    <h3 className="flex items-baseline gap-3 text-lg font-medium text-paper sm:text-xl">
-                      <span className="font-mono text-xs text-dim tabular-nums sm:hidden">
+                    <h3 className="flex items-baseline gap-4 text-copy font-medium text-paper sm:text-lead">
+                      <span className="font-mono text-caption text-dim tabular-nums sm:hidden">
                         {service.index}
                       </span>
                       {service.title}
                     </h3>
-                    <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">
+                    <p className="mt-2 max-w-[52ch] text-copy text-muted">
                       {service.description}
                     </p>
                   </div>
 
                   <span
                     aria-hidden="true"
-                    className="grid size-10 place-items-center rounded-[8px] border border-line text-muted transition-colors duration-200 group-hover:border-line-strong group-hover:text-paper"
+                    className="grid size-10 place-items-center rounded-lg border border-line text-muted transition-colors duration-200 group-hover:border-line-strong group-hover:text-paper"
                   >
-                    <ServiceIcon name={service.icon} className="size-[18px]" />
+                    <ServiceIcon name={service.icon} className="size-4" />
                   </span>
                 </div>
               </li>

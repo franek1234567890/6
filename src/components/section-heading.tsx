@@ -22,7 +22,7 @@ export function SectionHeading({
         className="flex items-center justify-between gap-6 border-t border-line pt-4"
         data-reveal="fade"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <span className="frame-index">{index}</span>
           <span className="label">{label}</span>
         </div>
@@ -30,7 +30,7 @@ export function SectionHeading({
       </div>
 
       <h2
-        className="display mt-8 max-w-[18ch] text-[clamp(2.5rem,5.6vw,4.5rem)]"
+        className="display mt-8 max-w-[18ch] type-section"
         data-reveal
         style={revealDelay(60)}
       >
@@ -39,7 +39,7 @@ export function SectionHeading({
 
       {description ? (
         <p
-          className="mt-6 max-w-[54ch] text-base leading-relaxed text-muted"
+          className="mt-6 max-w-[54ch] text-copy text-muted"
           data-reveal
           style={revealDelay(120)}
         >

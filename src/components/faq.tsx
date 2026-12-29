@@ -27,17 +27,17 @@ export function Faq() {
             />
 
             <div
-              className="mt-10 rounded-[14px] border border-line bg-ink p-6 sm:p-8"
+              className="mt-10 rounded-2xl border border-line bg-ink p-6 sm:p-8"
               data-reveal
               style={revealDelay(180)}
             >
-              <p className="text-base font-medium text-paper">
+              <p className="text-copy font-medium text-paper">
                 {faqCopy.asideTitle}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-copy text-muted">
                 {faqCopy.asideText}
               </p>
-              <a href="#kontakt" className="btn btn-outline btn-sm mt-5">
+              <a href="#kontakt" className="btn btn-outline btn-sm mt-6">
                 {faqCopy.asideCta}
                 <ArrowUpRightIcon className="size-4" />
               </a>
@@ -68,15 +68,15 @@ export function Faq() {
                       onClick={() =>
                         setOpenIndex((current) => (current === index ? null : index))
                       }
-                      className="group flex w-full items-start justify-between gap-6 py-5 text-left sm:py-6"
+                      className="group flex w-full items-start justify-between gap-6 py-6 text-left sm:py-6"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="w-9 shrink-0 font-mono text-xs text-dim tabular-nums transition-colors duration-200 group-hover:text-muted">
+                        <span className="w-10 shrink-0 font-mono text-caption text-dim tabular-nums transition-colors duration-200 group-hover:text-muted">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={cn(
-                            "text-base font-medium transition-colors duration-200 sm:text-lg",
+                            "text-copy font-medium transition-colors duration-200",
                             open
                               ? "text-paper"
                               : "text-paper/85 group-hover:text-paper",
@@ -89,7 +89,7 @@ export function Faq() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "faq-sign mt-0.5 grid size-6 shrink-0 place-items-center rounded-[6px] border border-line transition-colors duration-200",
+                          "faq-sign mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg border border-line transition-colors duration-200",
                           open
                             ? "border-line-strong text-paper"
                             : "text-muted group-hover:border-line-strong group-hover:text-paper",
@@ -109,7 +109,7 @@ export function Faq() {
                     inert={!open}
                   >
                     <div>
-                      <p className="max-w-[60ch] pb-6 pl-[52px] pr-10 text-sm leading-relaxed text-muted sm:text-[15px]">
+                      <p className="max-w-[60ch] pb-6 pl-14 pr-10 text-copy text-muted">
                         {item.answer}
                       </p>
                     </div>

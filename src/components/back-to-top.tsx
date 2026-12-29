@@ -37,7 +37,7 @@ export function BackToTop() {
       onClick={smoothScrollToTop}
       aria-label="Powrót na górę strony"
       tabIndex={visible ? 0 : -1}
-      className="fixed bottom-5 right-5 z-40 grid size-10 place-items-center rounded-[10px] border border-line bg-ink-2 text-paper transition-[opacity,border-color,background-color] duration-200 hover:border-line-strong hover:bg-surface sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-40 grid size-10 place-items-center rounded-lg border border-line bg-ink-2 text-paper transition-[opacity,border-color,background-color] duration-200 hover:border-line-strong hover:bg-surface sm:bottom-6 sm:right-6"
       style={{
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? "auto" : "none",

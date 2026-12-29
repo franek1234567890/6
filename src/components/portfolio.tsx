@@ -73,7 +73,7 @@ function WorkCard({
           aria-haspopup="dialog"
           data-tilt
           className={cn(
-            "work-card group relative isolate block w-full overflow-hidden rounded-[10px] border border-line bg-ink-2 text-left transition-colors duration-200 hover:border-line-strong",
+            "work-card group relative isolate block w-full overflow-hidden rounded-lg border border-line bg-ink-2 text-left transition-colors duration-200 hover:border-line-strong",
             featured ? "aspect-[16/10]" : "aspect-[4/5]",
           )}
         >
@@ -96,14 +96,14 @@ function WorkCard({
 
           <span
             aria-hidden="true"
-            className="absolute left-4 top-4 font-mono text-xs text-paper/80 tabular-nums"
+            className="absolute left-4 top-4 font-mono text-caption text-paper/80 tabular-nums"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
 
           <span
             aria-hidden="true"
-            className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-[4px] bg-ink/70 px-2 py-1 font-mono text-xs text-paper"
+            className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-[4px] bg-ink/70 px-2 py-1 font-mono text-caption text-paper"
           >
             <PlayIcon className="size-3 text-paper" />
             {work.video ? "Odtwórz" : "Zobacz"}
@@ -111,16 +111,16 @@ function WorkCard({
 
           <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
             <span className="min-w-0">
-              <span className="block font-mono text-xs text-muted">
+              <span className="block font-mono text-caption text-muted">
                 {work.category}
               </span>
-              <span className="mt-1.5 block truncate text-lg font-medium text-paper sm:text-xl">
+              <span className="mt-2 block truncate text-copy font-medium text-paper sm:text-lead">
                 {work.title}
               </span>
             </span>
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-ink/70 text-paper transition-colors duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-ink/70 text-paper transition-colors duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
             >
               <ArrowUpRightIcon className="size-4" />
             </span>
@@ -214,10 +214,10 @@ function WorkDialog({
     >
       {selection && work ? (
         <div className="flex flex-col">
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-ink-2 px-5 py-4 sm:px-6">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-ink-2 px-6 py-4 sm:px-6">
             <div className="min-w-0">
-              <p className="font-mono text-xs text-muted">{work.category}</p>
-              <h3 className="mt-1 text-lg font-medium text-paper sm:text-xl">
+              <p className="font-mono text-caption text-muted">{work.category}</p>
+              <h3 className="mt-1 text-copy font-medium text-paper sm:text-lead">
                 {work.title}
               </h3>
             </div>
@@ -226,7 +226,7 @@ function WorkDialog({
               type="button"
               onClick={dismiss}
               aria-label="Zamknij podgląd projektu"
-              className="grid size-10 shrink-0 place-items-center rounded-[8px] border border-line text-paper transition-colors duration-200 hover:border-line-strong hover:bg-surface"
+              className="grid size-10 shrink-0 place-items-center rounded-lg border border-line text-paper transition-colors duration-200 hover:border-line-strong hover:bg-surface"
             >
               <CloseIcon className="size-4" />
             </button>
@@ -236,7 +236,7 @@ function WorkDialog({
             <div
               role="group"
               aria-label="Nawigacja po projektach"
-              className="flex items-center justify-between gap-4 border-t border-line px-5 py-3 sm:px-6"
+              className="flex items-center justify-between gap-4 border-t border-line px-6 py-3 sm:px-6"
             >
               <button
                 type="button"
@@ -248,7 +248,7 @@ function WorkDialog({
                 <ArrowRightIcon className="size-4 rotate-180" />
                 <span className="hidden sm:inline">Poprzedni</span>
               </button>
-              <p role="status" className="font-mono text-xs tabular-nums text-muted">
+              <p role="status" className="font-mono text-caption tabular-nums text-muted">
                 <span className="sr-only">{work.title}. Projekt {position} z {total}</span>
                 <span aria-hidden="true">{position} / {total}</span>
               </p>
@@ -298,7 +298,7 @@ function ProjectContent({
     >
       <div className="flex items-center justify-center bg-black">
         {videoFailed ? (
-          <p role="status" className="grid aspect-video w-full place-items-center p-6 text-center text-sm text-muted">
+          <p role="status" className="grid aspect-video w-full place-items-center p-6 text-center text-copy text-muted">
             Nie udało się odtworzyć filmu. Zamknij podgląd i spróbuj ponownie.
           </p>
         ) : work.video ? (
@@ -361,19 +361,19 @@ function ProjectContent({
         )}
       </div>
 
-      <div className="flex flex-col gap-5 border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0">
+      <div className="flex flex-col gap-6 border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0">
         {work.description ? (
-          <p className="text-sm leading-relaxed text-muted">{work.description}</p>
+          <p className="text-copy text-muted">{work.description}</p>
         ) : null}
 
-        <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5">
+        <dl className="grid grid-cols-2 gap-4 border-t border-line pt-6">
           <div>
             <dt className="label text-dim">Kategoria</dt>
-            <dd className="mt-1 text-sm text-paper">{work.category}</dd>
+            <dd className="mt-1 text-copy text-paper">{work.category}</dd>
           </div>
           <div>
             <dt className="label text-dim">Format</dt>
-            <dd className="mt-1 text-sm text-paper">
+            <dd className="mt-1 text-copy text-paper">
               {work.video ? "Wideo" : "Realizacja"}
             </dd>
           </div>
@@ -395,55 +395,20 @@ function ProjectContent({
   );
 }
 
-/**
- * Pusty stan portfolio: pas czterech pustych klatek w miejscu, w którym
- * pojawią się pierwsze realizacje. Bez udawania projektów i bez postępu.
- */
 function EmptyPortfolio() {
   return (
     <div
-      className="mt-10 overflow-hidden rounded-[14px] border border-line bg-ink-2 p-6 sm:mt-14 sm:p-8"
+      className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-ink-2 p-6 sm:mt-14 sm:p-8"
       data-reveal
     >
-      <div className="grid gap-8 lg:grid-cols-[1fr_.85fr] lg:items-center lg:gap-12">
-        <div className="min-w-0">
-          <p className="label flex items-center gap-2">
-            <span aria-hidden="true" className="size-1.5 bg-accent" />
-            {worksCopy.emptyLabel}
-          </p>
-          <h3 className="display mt-5 max-w-[16ch] text-[clamp(1.9rem,4vw,3rem)]">
-            {worksCopy.emptyTitle}
-          </h3>
-          <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-muted sm:text-base">
-            {worksCopy.emptyText}
-          </p>
-          <a href="#kontakt" className="btn btn-primary mt-8">
-            {worksCopy.emptyCta}
-            <ArrowRightIcon className="btn-arrow size-4" />
-          </a>
-          <p className="mt-8 font-mono text-xs leading-relaxed text-dim">
-            {worksCopy.emptyMeta}
-          </p>
-        </div>
-
-        <div aria-hidden="true" className="min-w-0">
-          <div className="grid grid-cols-4 gap-3">
-            {[1, 2, 3, 4].map((number) => (
-              <div
-                key={number}
-                className="relative aspect-[3/4] overflow-hidden rounded-[6px] border border-dashed border-line-strong/70 bg-ink"
-              >
-                <span className="absolute left-2 top-2 font-mono text-xs text-dim tabular-nums">
-                  {String(number).padStart(2, "0")}
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 font-mono text-xs text-dim">
-            Nadchodzące realizacje
-          </p>
-        </div>
+      <div className="max-w-[48ch]">
+        <h3 className="text-lead font-medium text-paper">{worksCopy.emptyTitle}</h3>
+        <p className="mt-2 text-copy text-muted">{worksCopy.emptyText}</p>
       </div>
+      <a href="#kontakt" className="btn btn-outline">
+        {worksCopy.emptyCta}
+        <ArrowRightIcon className="btn-arrow size-4" />
+      </a>
     </div>
   );
 }
@@ -511,7 +476,7 @@ export function Portfolio() {
                     aria-pressed={active}
                     onClick={() => setFilter(item)}
                     className={cn(
-                      "h-9 rounded-[8px] border px-4 text-sm transition-colors duration-200",
+                      "h-10 rounded-lg border px-4 text-copy transition-colors duration-200",
                       active
                         ? "border-paper bg-paper text-ink"
                         : "border-line text-muted hover:border-line-strong hover:text-paper",
@@ -521,14 +486,14 @@ export function Portfolio() {
                   </button>
                 );
               })}
-              <span className="ml-auto hidden font-mono text-xs text-dim tabular-nums sm:inline">
+              <span className="ml-auto hidden font-mono text-caption text-dim tabular-nums sm:inline">
                 {String(visible.length).padStart(2, "0")} /{" "}
                 {String(works.length).padStart(2, "0")}
               </span>
             </div>
 
             <ul
-              className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+              className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
               aria-live="polite"
             >
               {visible.map((work, index) => (
@@ -542,7 +507,7 @@ export function Portfolio() {
             </ul>
 
             {visible.length === 0 ? (
-              <p className="mt-10 rounded-[10px] border border-dashed border-line p-8 text-center text-sm text-muted">
+              <p className="mt-10 rounded-lg border border-dashed border-line p-8 text-center text-copy text-muted">
                 Brak realizacji w tej kategorii. Wybierz inny filtr.
               </p>
             ) : null}

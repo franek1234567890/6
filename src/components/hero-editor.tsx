@@ -131,7 +131,6 @@ const TONE_CLASSES: Record<Exclude<Tone, "audio">, string> = {
 };
 
 const STATIC_FULL = "00:00:14:12";
-const STATIC_SHORT = "00:14 / 00:30";
 const STATIC_ACTIVE = "SEKWENCJA_01";
 
 function popDelay(seconds: number) {
@@ -174,7 +173,7 @@ function TimelineClip({ clip, row }: { clip: PositionedClip; row: number }) {
     >
       {tone === "audio" ? (
         <div
-          className="editor-tile flex h-full items-center gap-px overflow-hidden rounded-[4px] border border-line-soft bg-ink px-1.5"
+          className="editor-tile flex h-full items-center gap-px overflow-hidden rounded-[4px] border border-line-soft bg-ink px-2"
           style={{ animationDelay: `${floatDelay}s` }}
         >
           {WAVE_BARS.map((height, index) => (
@@ -193,7 +192,7 @@ function TimelineClip({ clip, row }: { clip: PositionedClip; row: number }) {
           className={`editor-tile flex h-full items-center overflow-hidden rounded-[4px] border px-1 ${TONE_CLASSES[tone]}`}
           style={{ animationDelay: `${floatDelay}s` }}
         >
-          <span className="editor-clip-label truncate font-mono text-[11px] leading-none">
+          <span className="editor-clip-label truncate font-mono text-caption leading-none">
             {clip.label}
           </span>
         </div>
@@ -231,9 +230,6 @@ export function HeroEditor() {
     ).map((el) => ({ el, at: Number(el.dataset.at ?? "0") }));
     const fullTimecodes = Array.from(
       root.querySelectorAll<HTMLElement>("[data-tc-full]"),
-    );
-    const shortTimecodes = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-tc-short]"),
     );
     const activeClipEl = root.querySelector<HTMLElement>("[data-active-clip]");
     const timelineClips = Array.from(
@@ -281,7 +277,6 @@ export function HeroEditor() {
     let elapsedBeforePause = 0;
     let lastElapsed = 0;
     let lastFull = "";
-    let lastShort = "";
     let lastActive = "";
     const render = (now: number) => {
       raf = requestAnimationFrame(render);
@@ -314,12 +309,6 @@ export function HeroEditor() {
       if (full !== lastFull) {
         lastFull = full;
         for (const el of fullTimecodes) el.textContent = full;
-      }
-
-      const short = `00:${String(Math.floor(timeSeconds)).padStart(2, "0")} / 00:${TIMELINE_SECONDS}`;
-      if (short !== lastShort) {
-        lastShort = short;
-        for (const el of shortTimecodes) el.textContent = short;
       }
 
       if (activeClipEl) {
@@ -355,7 +344,6 @@ export function HeroEditor() {
       for (const event of popEvents) delete event.el.dataset.on;
       for (const clip of timelineClips) delete clip.el.dataset.active;
       for (const el of fullTimecodes) el.textContent = STATIC_FULL;
-      for (const el of shortTimecodes) el.textContent = STATIC_SHORT;
       if (activeClipEl) activeClipEl.textContent = STATIC_ACTIVE;
       video?.pause();
     };
@@ -413,26 +401,26 @@ export function HeroEditor() {
       <div
         ref={rootRef}
         aria-hidden="true"
-        className="editor-window relative overflow-hidden rounded-[14px] border border-line bg-ink-2"
+        className="editor-window relative overflow-hidden rounded-2xl border border-line bg-ink-2"
       >
         {/* Pasek projektu + obszary robocze */}
-        <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-[22px] shrink-0 place-items-center rounded-[4px] border border-[rgba(167,139,250,0.32)] bg-[rgba(167,139,250,0.16)] font-mono text-[11px] font-medium leading-none text-accent">
+        <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="grid size-6 shrink-0 place-items-center rounded-[4px] border border-[rgba(167,139,250,0.32)] bg-[rgba(167,139,250,0.16)] font-mono text-caption font-medium leading-none text-accent">
               Pr
             </span>
-            <span className="truncate font-mono text-[11px] text-paper">
+            <span className="truncate font-mono text-caption text-paper">
               FRAMES_BY_FOTEK.prproj
             </span>
           </div>
 
-          <div className="editor-tabs shrink-0 font-mono text-[11px] leading-none">
+          <div className="editor-tabs shrink-0 font-mono text-caption leading-none">
             {["Import", "Edit", "Color", "Effects", "Graphics"].map((tab) => (
               <span
                 key={tab}
                 className={
                   tab === "Edit"
-                    ? "rounded-[3px] bg-surface px-1.5 py-1 text-paper"
+                    ? "rounded-[4px] bg-surface px-1 py-1 text-paper"
                     : "px-1.5 py-1 text-dim"
                 }
               >
@@ -441,31 +429,31 @@ export function HeroEditor() {
             ))}
           </div>
 
-          <span className="shrink-0 font-mono text-[11px] text-dim tabular-nums">
+          <span className="shrink-0 font-mono text-caption text-dim tabular-nums">
             4K · 25 fps
           </span>
         </div>
 
         <div className="p-3 sm:p-4">
-          <div className="flex gap-3">
+          <div className="flex gap-4">
             {/* Panel Project (szersze okno) */}
-            <aside className="editor-project w-[126px] shrink-0 flex-col border-r border-line pr-3">
-              <p className="flex items-center justify-between font-mono text-[11px] leading-none text-muted">
+            <aside className="editor-project w-32 shrink-0 flex-col border-r border-line pr-4">
+              <p className="flex items-center justify-between font-mono text-caption leading-none text-muted">
                 Project
                 <span className="text-dim">07</span>
               </p>
-              <ul className="mt-2 space-y-0.5 font-mono text-[11px] leading-none">
-                <li className="-mx-1.5 flex items-center gap-1.5 rounded-[3px] bg-surface px-1.5 py-1.5 text-paper">
-                  <span className="size-1.5 shrink-0 rounded-[1px] bg-accent" />
+              <ul className="mt-2 space-y-0.5 font-mono text-caption leading-none">
+                <li className="-mx-1 flex items-center gap-1 rounded-[4px] bg-surface px-1 py-1 text-paper">
+                  <span className="size-1 shrink-0 rounded-[1px] bg-accent" />
                   <span className="truncate">SEKWENCJA_01</span>
                 </li>
                 {PROJECT_ITEMS.map((item) => (
                   <li
                     key={item.label}
-                    className="flex items-center gap-1.5 py-1 pl-1 text-muted"
+                    className="flex items-center gap-1 py-1 pl-1 text-muted"
                   >
                     <span
-                      className={`size-[5px] shrink-0 rounded-[1px] ${item.swatch}`}
+                      className={`size-1 shrink-0 rounded-[1px] ${item.swatch}`}
                     />
                     <span className="truncate">{item.label}</span>
                   </li>
@@ -493,18 +481,14 @@ export function HeroEditor() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[linear-gradient(to_bottom,rgba(5,5,7,0.78),transparent)]"
                 />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(5,5,7,0.88),transparent)]"
-                />
 
-                <span className="absolute left-3 top-3 z-10 h-2.5 w-2.5 border-l border-t border-white/35" />
-                <span className="absolute right-3 top-3 z-10 h-2.5 w-2.5 border-r border-t border-white/35" />
-                <span className="absolute bottom-3 left-3 z-10 h-2.5 w-2.5 border-b border-l border-white/35" />
-                <span className="absolute bottom-3 right-3 z-10 h-2.5 w-2.5 border-b border-r border-white/35" />
+                <span className="absolute left-3 top-3 z-10 h-2 w-2 border-l border-t border-white/35" />
+                <span className="absolute right-3 top-3 z-10 h-2 w-2 border-r border-t border-white/35" />
+                <span className="absolute bottom-3 left-3 z-10 h-2 w-2 border-b border-l border-white/35" />
+                <span className="absolute bottom-3 right-3 z-10 h-2 w-2 border-b border-r border-white/35" />
 
-                <div className="absolute inset-x-7 top-3 z-10 flex items-center justify-between gap-3 font-mono text-[11px] leading-none">
-                  <span className="flex min-w-0 items-center gap-1.5 text-muted">
+                <div className="absolute inset-x-7 top-3 z-10 flex items-center justify-between gap-4 font-mono text-caption leading-none">
+                  <span className="flex min-w-0 items-center gap-1 text-muted">
                     <span className="shrink-0">Program</span>
                     <span className="shrink-0 text-dim">/</span>
                     <span
@@ -522,31 +506,15 @@ export function HeroEditor() {
                   </span>
                 </div>
 
-                <div className="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[11px] text-muted">
-                      TWÓJ POMYSŁ
-                    </p>
-                    <p className="mt-1 text-lg font-medium text-paper sm:text-xl">
-                      MÓJ MONTAŻ
-                    </p>
-                  </div>
-                  <span
-                    data-tc-short
-                    className="font-mono text-[11px] text-muted tabular-nums"
-                  >
-                    {STATIC_SHORT}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Oś czasu */}
-        <div className="border-t border-line px-3 pb-3 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
+        <div className="border-t border-line px-4 pb-4 pt-3">
           <div className="flex gap-2">
-            <div className="flex w-5 shrink-0 flex-col font-mono text-[11px] leading-none text-dim tabular-nums">
+            <div className="flex w-5 shrink-0 flex-col font-mono text-caption leading-none text-dim tabular-nums">
               <span className="h-5" />
               <div className="mt-1 space-y-1">
                 {TRACKS.map((track) => (
@@ -562,7 +530,7 @@ export function HeroEditor() {
             </div>
 
             <div ref={laneRef} className="relative min-w-0 flex-1">
-              <div className="editor-ruler flex h-5 items-start justify-between font-mono text-[11px] leading-none text-dim tabular-nums">
+              <div className="editor-ruler flex h-5 items-start justify-between font-mono text-caption leading-none text-dim tabular-nums">
                 <span>00:00</span>
                 <span className="hidden sm:inline">00:05</span>
                 <span>00:10</span>
@@ -617,7 +585,7 @@ export function HeroEditor() {
                 className="editor-playhead pointer-events-none absolute inset-y-0 z-30 w-px"
               >
                 <span className="absolute inset-y-0 left-0 w-px bg-accent" />
-                <span className="absolute -left-[4px] top-0 h-[11px] w-[9px] rounded-[2px] bg-accent" />
+                <span className="absolute -left-1 top-0 h-3 w-2 rounded-[2px] bg-accent" />
               </div>
             </div>
           </div>
@@ -625,17 +593,17 @@ export function HeroEditor() {
 
         {/* Pasek transportu */}
         <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-2.5">
-          <span className="flex items-center gap-2 font-mono text-[11px] text-muted">
+          <span className="flex items-center gap-2 font-mono text-caption text-muted">
             <TransportIcon className="h-3 w-3 text-paper" />
             <span data-tc-full className="tabular-nums">
               {STATIC_FULL}
             </span>
           </span>
-          <span className="font-mono text-[11px] text-dim">1920 × 1080</span>
+          <span className="font-mono text-caption text-dim">1920 × 1080</span>
         </div>
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[11px] text-dim">
+      <figcaption className="mt-4 flex items-center justify-between gap-4 font-mono text-caption text-dim">
         <span>Premiere Pro — układ roboczy</span>
         <span className="tabular-nums">01 / 01</span>
       </figcaption>
