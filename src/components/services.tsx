@@ -1,6 +1,7 @@
 import { servicesCopy } from "../lib/content/hero";
 import { services } from "../lib/content/services";
 import { revealDelay } from "../lib/utils";
+import { ArrowUpRightIcon } from "./icons";
 import { ServiceIcon } from "./service-icon";
 import { SectionHeading } from "./section-heading";
 
@@ -34,7 +35,7 @@ export function Services() {
                 data-reveal
                 style={revealDelay(Math.min(index, 5) * 60)}
               >
-                <div className="-mx-4 grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-4 px-4 py-6 transition-colors duration-200 group-hover:bg-surface/40 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-x-4">
+                <div className="hover-row -mx-4 grid grid-cols-[1fr_auto] items-start gap-4 rounded-lg px-4 py-6 sm:grid-cols-[2.5rem_1fr_auto]">
                   <span className="hidden pt-1 font-mono text-caption text-dim tabular-nums sm:block">
                     {service.index}
                   </span>
@@ -49,11 +50,20 @@ export function Services() {
                     <p className="mt-2 max-w-[52ch] text-copy text-muted">
                       {service.description}
                     </p>
+                    <a
+                      href="#kontakt-form"
+                      data-inquiry={service.id}
+                      aria-label={`Zapytaj o usługę: ${service.title}`}
+                      className="link-line mt-4 inline-flex items-center gap-2 text-caption text-paper"
+                    >
+                      Zapytaj o usługę
+                      <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4" />
+                    </a>
                   </div>
 
                   <span
                     aria-hidden="true"
-                    className="grid size-10 place-items-center rounded-lg border border-line text-muted transition-colors duration-200 group-hover:border-line-strong group-hover:text-paper"
+                    className="grid size-10 place-items-center rounded-lg border border-line text-muted transition-colors duration-150 ease-brand group-hover:border-line-strong group-hover:text-paper group-focus-within:border-line-strong group-focus-within:text-paper"
                   >
                     <ServiceIcon name={service.icon} className="size-4" />
                   </span>

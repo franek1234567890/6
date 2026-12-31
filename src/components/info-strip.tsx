@@ -1,9 +1,5 @@
 import { infoStripItems } from "../lib/content/hero";
 
-/**
- * Statyczny pasek informacji zamiast przewijanego marquee: lista usług
- * w jednym rzędzie, z małym kwadratem jako separatorem.
- */
 export function InfoStrip() {
   return (
     <div className="border-y border-line bg-ink-2">

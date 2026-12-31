@@ -67,7 +67,6 @@ W `src/lib/site.ts`, w obiekcie `site.contact`, są trzy pola do wypełnienia:
 email: "[TU_WSTAW_EMAIL]",                    // np. "kontakt@framesbyfotek.pl"
 instagramHandle: "[TU_WSTAW_HANDLE]",          // np. "framesbyfotek"
 instagramUrl: "[TU_WSTAW_LINK_DO_INSTAGRAMA]", // np. "https://instagram.com/framesbyfotek"
-formEndpoint: "",                              // opcjonalnie — patrz niżej
 ```
 
 Dopóki pole jest puste, interfejs **nie pokazuje martwego linku** — kanał po prostu
@@ -79,17 +78,29 @@ produkcyjny — trafia on do metadanych, Open Graph i kanonicznych adresów.
 
 ## Formularz kontaktowy
 
-Formularz **nigdy nie udaje wysyłki**. Działanie zależy od konfiguracji:
+Domyślnie formularz przygotowuje brief do skopiowania lub pobrania. Jeśli znasz
+adres odbiorcy i wpiszesz go w `site.contact.email`, pojawi się także przycisk
+otwarcia klienta poczty.
 
-1. **`formEndpoint` pusty (domyślnie)** — po poprawnym wypełnieniu formularz
-   waliduje pola i przygotowuje gotową wiadomość (imię, e-mail, usługa, treść),
-   którą można skopiować jednym przyciskiem albo wysłać z klienta poczty.
-   Jeśli uzupełnisz `email`, pojawia się też przycisk „Otwórz w programie pocztowym”.
-2. **`formEndpoint` ustawiony** — formularz wysyła `POST` z JSON-em
-   `{ name, email, service, message }` na podany adres (np. Formspree, własny
-   route handler z Resend). Obsługiwane są stany: wysyłanie, sukces, błąd.
+Żeby włączyć wysyłkę, skopiuj [.env.example](.env.example) do `.env.local` lub
+ustaw na hostingu prywatne zmienne `CONTACT_WEBHOOK_URL` i opcjonalnie
+`CONTACT_WEBHOOK_TOKEN`. Podaj adres HTTPS usługi, która dostarcza wiadomości.
+Serwer weryfikuje formularz i przesyła do tej usługi `POST` z JSON-em
+`{ name, email, service, message }`. Opcjonalny token trafia do nagłówka
+`Authorization: Bearer …` wyłącznie w połączeniu serwerowym. Odpowiedź 2xx
+oznacza przyjęcie przez usługę. W razie błędu użytkownik może zachować brief.
 
-Dane z formularza nie są nigdzie zapisywane po stronie serwisu.
+Przed włączeniem wysyłki sprawdź dostarczenie wiadomości, sposób przetwarzania danych
+przez swojego dostawcę i ustaw ograniczenie ruchu dla `POST /api/contact` na hostingu.
+Sam serwis nie zapisuje treści w bazie.
+
+## Testy Playwright
+
+`pnpm exec playwright install chromium`, a następnie `pnpm test:e2e`.
+Testy domyślnie budują i uruchamiają wersję produkcyjną na porcie 3100.
+`E2E_BASE_URL` wskazuje działającą instancję, a `PLAYWRIGHT_CHROMIUM_PATH`
+pozwala użyć zainstalowanej przeglądarki Chromium. Przeglądarka musi obsługiwać H.264
+do sprawdzenia odtwarzania i przewijania ORBITA.
 
 ## Portfolio
 

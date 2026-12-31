@@ -27,34 +27,22 @@ export function Tools() {
               data-tilt
               style={revealDelay(Math.min(index, 5) * 60)}
             >
-              <div className="tool-surface flex h-full flex-col gap-8 rounded-2xl border border-line bg-ink-2 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-                <div className="flex items-start gap-6">
+              <div className="tool-surface flex h-full flex-col gap-6 rounded-2xl border border-line bg-ink-2 p-6 sm:p-8">
+                <div className="grid grid-cols-[auto_1fr] items-center gap-4 sm:gap-6">
                   <span
                     aria-hidden="true"
-                    className="tool-mark font-mono type-mark font-medium leading-[.8] tracking-[-.04em] text-accent"
+                    className="tool-mark min-w-14 font-mono text-heading font-medium leading-none text-accent sm:min-w-20 sm:text-[2.5rem]"
                   >
                     {tool.short}
                   </span>
-                </div>
-
-                <div className="min-w-0 lg:max-w-[24rem]">
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="label text-dim">Adobe</p>
-                    <span className="frame-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lead font-medium text-paper">{tool.name}</h3>
+                    <p className="mt-1 font-mono text-caption text-muted">{tool.role}</p>
                   </div>
-
-                  <h3 className="mt-4 text-lead font-medium text-paper">
-                    {tool.name}
-                  </h3>
-                  <p className="mt-2 font-mono text-caption text-muted">
-                    {tool.role}
-                  </p>
-                  <p className="mt-4 text-copy text-muted">
-                    {tool.description}
-                  </p>
                 </div>
+                <p className="max-w-[44ch] border-t border-line pt-4 text-copy text-muted">
+                  {tool.description}
+                </p>
               </div>
             </li>
           ))}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  useEffect,
   useRef,
   useState,
   type ChangeEvent,
@@ -11,7 +12,6 @@ import { contactCopy } from "../lib/content/hero";
 import { services } from "../lib/content/services";
 import {
   hasEmail,
-  hasFormEndpoint,
   hasInstagram,
   site,
 } from "../lib/site";
@@ -108,8 +108,39 @@ export function Contact() {
   const [preparedSubject, setPreparedSubject] = useState("");
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [deliveryEnabled, setDeliveryEnabled] = useState(false);
   const messageRef = useRef<HTMLPreElement>(null);
   const sendingRef = useRef(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch("/api/contact", { signal: controller.signal })
+      .then(async (response) => {
+        if (response.ok && (await response.json()).enabled === true) {
+          setDeliveryEnabled(true);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const selectService = (event: MouseEvent) => {
+      if (event.button !== 0 || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      if (sendingRef.current || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLElement>("[data-inquiry]");
+      if (!link) return;
+      const service = services.find((item) => item.id === link.dataset.inquiry);
+      if (!service) return;
+
+      setValues((current) => ({ ...current, service: service.title }));
+      setErrors((current) => ({ ...current, service: undefined }));
+      setStatus("idle");
+    };
+
+    document.addEventListener("click", selectService);
+    return () => document.removeEventListener("click", selectService);
+  }, []);
 
   const updateField =
     (field: FieldName) =>
@@ -144,14 +175,17 @@ export function Contact() {
 
     const text = composeMessage(values);
     const subject = `Zapytanie o współpracę — ${values.service}`;
+    setPreparedText(text);
+    setPreparedSubject(subject);
+    setCopyState("idle");
 
-    if (hasFormEndpoint) {
+    if (deliveryEnabled) {
       sendingRef.current = true;
       setStatus("sending");
       setErrorMessage("");
 
       try {
-        const response = await fetch(site.contact.formEndpoint, {
+        const response = await fetch("/api/contact", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -182,9 +216,6 @@ export function Contact() {
 
     // Brak podłączonej wysyłki: nigdy nie udajemy wysłania. Przygotowujemy
     // gotową treść, którą można skopiować i wysłać wybranym kanałem.
-    setPreparedText(text);
-    setPreparedSubject(subject);
-    setCopyState("idle");
     setStatus("prepared");
   };
 
@@ -329,7 +360,7 @@ export function Contact() {
         <div className="lg:col-span-6">
           <div
             id="kontakt-form"
-            className="scroll-mt-28 rounded-2xl border border-line bg-ink-2 p-6 sm:p-8"
+            className="rounded-2xl border border-line bg-ink-2 p-6 sm:p-8"
             data-reveal
             style={revealDelay(120)}
           >
@@ -353,6 +384,7 @@ export function Contact() {
                   </label>
                   <input
                     id="form-name"
+                    maxLength={100}
                     name="name"
                     type="text"
                     required
@@ -378,6 +410,7 @@ export function Contact() {
                   </label>
                   <input
                     id="form-email"
+                    maxLength={254}
                     name="email"
                     type="email"
                     required
@@ -445,6 +478,7 @@ export function Contact() {
                 </label>
                 <textarea
                   id="form-message"
+                  maxLength={4000}
                   name="message"
                   rows={5}
                   required
@@ -470,14 +504,14 @@ export function Contact() {
               >
                 {status === "sending"
                   ? "Wysyłanie…"
-                  : hasFormEndpoint
+                  : deliveryEnabled
                     ? contactCopy.submit
                     : "Przygotuj wiadomość"}
                 <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4" />
               </button>
 
               <p className="mt-4 text-caption text-dim">
-                {hasFormEndpoint
+                {deliveryEnabled
                   ? contactCopy.formNote
                   : "Formularz nie wysyła danych automatycznie. Po kliknięciu przygotuje treść wiadomości, którą skopiujesz i wyślesz wybranym kanałem."}{" "}
                 <Link
@@ -497,8 +531,7 @@ export function Contact() {
                       Wiadomość gotowa do wysłania
                     </p>
                     <p className="mt-2 text-caption text-muted">
-                      Skopiuj poniższą treść i wyślij ją wybranym kanałem.
-                      Formularz nie przekazał jej nigdzie automatycznie.
+                      Skopiuj treść albo pobierz ją jako plik tekstowy.
                     </p>
 
                     <pre
@@ -523,6 +556,13 @@ export function Contact() {
                           ? "Skopiowano"
                           : "Skopiuj wiadomość"}
                       </button>
+                      <a
+                        className="btn btn-outline btn-sm"
+                        href={`data:text/plain;charset=utf-8,${encodeURIComponent(preparedText)}`}
+                        download="brief-frames-by-fotek.txt"
+                      >
+                        Pobierz brief
+                      </a>
 
                       {hasEmail ? (
                         <a href={mailtoHref} className="btn btn-outline btn-sm">
@@ -569,6 +609,13 @@ export function Contact() {
                     className="mt-6 rounded-lg border border-danger/40 bg-danger/[.08] p-4 text-copy text-danger sm:p-5"
                   >
                     {errorMessage}
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm mt-4"
+                      onClick={() => setStatus("prepared")}
+                    >
+                      Zachowaj brief
+                    </button>
                   </div>
                 ) : null}
               </div>

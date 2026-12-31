@@ -21,8 +21,8 @@ const sections = [
   {
     title: "Jakie dane są przetwarzane",
     body: [
-      "Formularz kontaktowy zbiera imię, adres e-mail, wybrany rodzaj usługi i treść wiadomości. Formularz działa wyłącznie w Twojej przeglądarce — przygotowuje treść wiadomości, ale nie przesyła jej automatycznie na serwer.",
-      "Dane trafiają do administratora dopiero wtedy, gdy samodzielnie wyślesz przygotowaną wiadomość e-mailem lub wiadomością prywatną na Instagramie. W takim przypadku zakres danych wynika z treści, którą zdecydujesz się przesłać.",
+      "Formularz przetwarza imię, adres e-mail, wybrany rodzaj usługi i treść wiadomości. Przycisk „Przygotuj wiadomość” tworzy brief w przeglądarce. Treść trafia do odbiorcy dopiero po samodzielnym przesłaniu.",
+      "Gdy dostępny jest przycisk „Wyślij wiadomość”, po jego użyciu dane trafiają do serwera strony, a następnie do skonfigurowanej usługi dostarczającej zapytanie administratorowi.",
     ],
   },
   {

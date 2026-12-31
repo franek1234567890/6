@@ -38,4 +38,15 @@ export type Work = {
   featured?: boolean;
 };
 
-export const works: Work[] = [];
+export const orbita = {
+  id: "orbita",
+  title: "ORBITA",
+  category: "Motion design",
+  description:
+    "Demo motion design studia. Fioletowa oprawa, animowana typografia i kadry z osi czasu składają się na 15-sekundową prezentację.",
+  thumbnail: "/works/orbita-poster.webp",
+  video: "/works/orbita-violet.mp4",
+  featured: true,
+} satisfies Work;
+
+export const works: Work[] = [orbita];

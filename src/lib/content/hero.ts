@@ -7,23 +7,14 @@ export const hero = {
       { text: "RYTM", accent: true },
     ],
   ],
-  lead: "Krótkie i długie formy do social mediów: Reels, TikTok, Shorts i dłuższe filmy. Cięcie, rytm, dźwięk, kolor i motion design w Premiere Pro i After Effects.",
+  lead: "Montuję Reels, TikToki, Shorts i dłuższe filmy. Łączę rytm, dźwięk, kolor i motion design.",
   primaryCta: { label: "Opisz projekt", href: "#kontakt" },
-  secondaryCta: { label: "Zobacz realizacje", href: "#portfolio" },
-  facts: [
-    { label: "Narzędzia", value: "Premiere Pro · After Effects" },
-    { label: "Zasięg", value: "Zdalnie — cała Polska" },
-    { label: "Formaty", value: "Reels · TikTok · Shorts" },
-  ],
+  secondaryCta: { label: "Zobacz demo ORBITA", href: "#portfolio" },
 } as const;
 
 export const infoStripItems = [
-  "Montaż wideo",
-  "Motion design",
-  "Reels i Shorts",
-  "Napisy i animacje",
-  "Korekcja kolorów",
-  "Dźwięk i rytm",
+  "Zdalnie — cała Polska",
+  "Napisy do wideo",
 ] as const;
 
 export const about = {
@@ -47,7 +38,7 @@ export const worksCopy = {
   label: "Portfolio",
   title: "Wybrane realizacje",
   description:
-    "Każdy projekt to inne wyzwanie, pomysł i historia. Zobacz wybrane realizacje montażu i tworzenia materiałów wideo.",
+    "Montaż i motion design w praktyce.",
   emptyTitle: "Realizacje w przygotowaniu",
   emptyText:
     "Masz własny materiał? Opisz, jakiego montażu potrzebujesz.",

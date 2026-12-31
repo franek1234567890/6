@@ -51,21 +51,23 @@ function availableFilters(): Filter[] {
 function WorkCard({
   work,
   index,
+  solo,
   onOpen,
 }: {
   work: Work;
   index: number;
+  solo: boolean;
   onOpen: (work: Work, trigger: HTMLButtonElement) => void;
 }) {
   const featured = Boolean(work.featured);
 
   return (
     <li
-      className={cn(featured ? "sm:col-span-2" : "sm:col-span-1")}
-      data-reveal
+      className={cn(solo ? "col-span-full" : featured ? "sm:col-span-2" : "sm:col-span-1")}
+      data-reveal={solo ? "mask" : ""}
       style={revealDelay(Math.min(index, 5) * 60)}
     >
-      <article>
+      <article className={cn(solo && "grid items-center gap-6 lg:grid-cols-[2fr_1fr] lg:gap-12")}>
         <button
           type="button"
           onClick={(event) => onOpen(work, event.currentTarget)}
@@ -91,41 +93,41 @@ function WorkCard({
 
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/10 to-transparent"
-          />
-
-          <span
-            aria-hidden="true"
-            className="absolute left-4 top-4 font-mono text-caption text-paper/80 tabular-nums"
+            className="absolute right-4 top-4 z-10 inline-flex items-center gap-1 rounded-[4px] bg-ink/85 px-2 py-1 font-mono text-caption text-paper transition-colors duration-150 ease-brand group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink"
           >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-
-          <span
-            aria-hidden="true"
-            className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-[4px] bg-ink/70 px-2 py-1 font-mono text-caption text-paper"
-          >
-            <PlayIcon className="size-3 text-paper" />
+            <PlayIcon className="size-3" />
             {work.video ? "Odtwórz" : "Zobacz"}
           </span>
 
-          <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
-            <span className="min-w-0">
-              <span className="block font-mono text-caption text-muted">
-                {work.category}
+          {!solo ? (
+            <>
+              <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/10 to-transparent" />
+              <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
+                <span className="min-w-0">
+                  <span className="block font-mono text-caption text-muted">{work.category}</span>
+                  <span className="mt-2 block truncate text-copy font-medium text-paper sm:text-lead">
+                    {work.title}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-ink/70 text-paper transition-colors duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
+                >
+                  <ArrowUpRightIcon className="size-4" />
+                </span>
               </span>
-              <span className="mt-2 block truncate text-copy font-medium text-paper sm:text-lead">
-                {work.title}
-              </span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-ink/70 text-paper transition-colors duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
-            >
-              <ArrowUpRightIcon className="size-4" />
-            </span>
-          </span>
+            </>
+          ) : null}
         </button>
+        {solo ? (
+          <div className="max-w-[40ch]">
+            <p className="label">{work.category}</p>
+            <h3 className="display type-feature mt-2">{work.title}</h3>
+            {work.description ? (
+              <p className="mt-4 text-copy text-muted">{work.description}</p>
+            ) : null}
+          </div>
+        ) : null}
       </article>
     </li>
   );
@@ -226,7 +228,7 @@ function WorkDialog({
               type="button"
               onClick={dismiss}
               aria-label="Zamknij podgląd projektu"
-              className="grid size-10 shrink-0 place-items-center rounded-lg border border-line text-paper transition-colors duration-200 hover:border-line-strong hover:bg-surface"
+              className="grid size-11 shrink-0 place-items-center rounded-lg border border-line text-paper transition-colors duration-200 hover:border-line-strong hover:bg-surface sm:size-10"
             >
               <CloseIcon className="size-4" />
             </button>
@@ -456,41 +458,43 @@ export function Portfolio() {
           label={worksCopy.label}
           title={worksCopy.title}
           description={hasWorks ? worksCopy.description : undefined}
-          meta={hasWorks ? projectsCount(works.length) : undefined}
+          meta={works.length > 1 ? projectsCount(works.length) : undefined}
         />
 
         {hasWorks ? (
           <>
-            <div
-              className="mt-10 flex flex-wrap items-center gap-2"
-              role="group"
-              aria-label="Filtruj projekty według kategorii"
-              data-reveal="fade"
-            >
-              {filters.map((item) => {
-                const active = filter === item;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setFilter(item)}
-                    className={cn(
-                      "h-10 rounded-lg border px-4 text-copy transition-colors duration-200",
-                      active
-                        ? "border-paper bg-paper text-ink"
-                        : "border-line text-muted hover:border-line-strong hover:text-paper",
-                    )}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-              <span className="ml-auto hidden font-mono text-caption text-dim tabular-nums sm:inline">
-                {String(visible.length).padStart(2, "0")} /{" "}
-                {String(works.length).padStart(2, "0")}
-              </span>
-            </div>
+            {filters.length > 2 ? (
+              <div
+                className="mt-10 flex flex-wrap items-center gap-2"
+                role="group"
+                aria-label="Filtruj projekty według kategorii"
+                data-reveal="fade"
+              >
+                {filters.map((item) => {
+                  const active = filter === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setFilter(item)}
+                      className={cn(
+                        "h-10 rounded-lg border px-4 text-copy transition-colors duration-200",
+                        active
+                          ? "border-paper bg-paper text-ink"
+                          : "border-line text-muted hover:border-line-strong hover:text-paper",
+                      )}
+                    >
+                      {item}
+                    </button>
+                  );
+                })}
+                <span className="ml-auto hidden font-mono text-caption text-dim tabular-nums sm:inline">
+                  {String(visible.length).padStart(2, "0")} /{" "}
+                  {String(works.length).padStart(2, "0")}
+                </span>
+              </div>
+            ) : null}
 
             <ul
               className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
@@ -501,6 +505,7 @@ export function Portfolio() {
                   key={work.id}
                   work={work}
                   index={index}
+                  solo={works.length === 1}
                   onOpen={openWork}
                 />
               ))}

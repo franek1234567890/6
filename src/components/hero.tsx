@@ -1,15 +1,15 @@
 import { hero } from "../lib/content/hero";
-import { ArrowDownIcon, ArrowRightIcon } from "./icons";
+import { ArrowRightIcon } from "./icons";
 import { HeroEditor } from "./hero-editor";
 
 export function Hero() {
   return (
     <section id="start" className="relative pt-[72px]">
-      <div className="shell flex min-h-[calc(100svh-72px)] flex-col justify-center py-14 lg:py-20">
+      <div className="shell flex flex-col justify-center pb-10 pt-8 sm:min-h-[calc(100svh-72px)] sm:py-14 lg:py-20">
         {/* Dwie kolumny dopiero od `xl`: przy 1024–1279 edytor miał 386 px
             szerokości i gubił panele (container queries), więc hero zostaje
             ułożone jedno pod drugim, a workspace zajmuje całą szerokość. */}
-        <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,664px)_minmax(0,1fr)] xl:gap-8">
+        <div className="grid items-center gap-8 sm:gap-12 xl:grid-cols-[minmax(0,664px)_minmax(0,1fr)] xl:gap-8">
           <div className="min-w-0">
             <p
               className="hero-fade label flex items-center gap-2"
@@ -18,7 +18,7 @@ export function Hero() {
               {hero.eyebrow}
             </p>
 
-            <h1 className="display mt-6 type-hero">
+            <h1 className="display mt-4 type-hero sm:mt-6">
               {hero.lines.map((line, lineIndex) => (
                 <span className="hero-clip" key={lineIndex}>
                   <span
@@ -39,14 +39,14 @@ export function Hero() {
             </h1>
 
             <p
-              className="hero-fade mt-8 max-w-[54ch] text-copy text-muted"
+              className="hero-fade mt-4 max-w-[54ch] text-copy text-muted sm:mt-8"
               style={{ animationDelay: "90ms" }}
             >
               {hero.lead}
             </p>
 
             <div
-              className="hero-fade mt-8 flex flex-col gap-4 sm:flex-row"
+              className="hero-fade mt-6 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:gap-4"
               style={{ animationDelay: "135ms" }}
             >
               <a href={hero.primaryCta.href} className="btn btn-primary">
@@ -64,30 +64,6 @@ export function Hero() {
             style={{ animationDelay: "55ms" }}
           >
             <HeroEditor />
-          </div>
-        </div>
-
-        <div
-          className="hero-fade mt-14 border-t border-line pt-6 sm:mt-16"
-          style={{ animationDelay: "175ms" }}
-        >
-          <div className="flex flex-wrap items-start justify-between gap-6">
-            <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-3">
-              {hero.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="label text-dim">{fact.label}</dt>
-                  <dd className="mt-2 text-copy text-paper">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <a
-              href="#portfolio"
-              className="group hidden items-center gap-2 self-center text-copy text-muted transition-colors hover:text-paper sm:flex"
-            >
-              Przewiń
-              <ArrowDownIcon className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" />
-            </a>
           </div>
         </div>
       </div>

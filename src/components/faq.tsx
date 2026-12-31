@@ -68,7 +68,7 @@ export function Faq() {
                       onClick={() =>
                         setOpenIndex((current) => (current === index ? null : index))
                       }
-                      className="group flex w-full items-start justify-between gap-6 py-6 text-left sm:py-6"
+                      className="hover-row group flex w-full items-start justify-between gap-6 rounded-lg py-6 text-left"
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="w-10 shrink-0 font-mono text-caption text-dim tabular-nums transition-colors duration-200 group-hover:text-muted">
@@ -89,10 +89,10 @@ export function Faq() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "faq-sign mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg border border-line transition-colors duration-200",
+                          "faq-sign mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg border border-line",
                           open
                             ? "border-line-strong text-paper"
-                            : "text-muted group-hover:border-line-strong group-hover:text-paper",
+                            : "text-muted group-hover:border-line-strong group-hover:text-paper group-focus-visible:border-line-strong group-focus-visible:text-paper",
                         )}
                       >
                         <PlusIcon className="size-4" />

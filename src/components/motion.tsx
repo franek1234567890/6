@@ -15,22 +15,26 @@ function readDelay(styles: CSSStyleDeclaration) {
  *
  * Stan animacji trzymamy w WAAPI, poza atrybutami hydratującego się DOM.
  */
-function animateReveal(element: HTMLElement, pending: boolean) {
+function animateReveal(element: HTMLElement, pending: boolean, compact: boolean) {
   const variant = element.dataset.reveal;
-  const opacity = pending ? 0.2 : 0.55;
+  const opacity = pending && !compact ? 0.2 : 0.55;
   const from: Keyframe = { opacity };
   const to: Keyframe = { opacity: 1 };
-  if (variant === "mask" && CSS.supports("clip-path", "inset(5% 0)")) {
-    from.clipPath = "inset(0 0 8% 0)";
+  if (!compact && (variant === "mask" || variant === "title") && CSS.supports("clip-path", "inset(5% 0)")) {
+    from.clipPath = variant === "title" ? "inset(0 0 22% 0)" : "inset(0 0 8% 0)";
     to.clipPath = "inset(0)";
+    if (variant === "title") {
+      from.transform = "translateY(8px)";
+      to.transform = "none";
+    }
   } else if (variant !== "fade") {
-    from.transform = "translateY(14px)";
+    from.transform = compact ? "translateY(6px)" : "translateY(14px)";
     to.transform = "none";
   }
 
   return element.animate([from, to], {
-    duration: REVEAL_DURATION,
-    delay: pending ? readDelay(window.getComputedStyle(element)) : 0,
+    duration: compact ? 300 : REVEAL_DURATION,
+    delay: pending ? readDelay(window.getComputedStyle(element)) * (compact ? 0.5 : 1) : 0,
     easing: REVEAL_EASING,
     fill: "both",
   });
@@ -48,6 +52,7 @@ export function MotionProvider() {
     ) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = window.matchMedia("(max-width: 39.99rem)");
     const pending = new Set<HTMLElement>();
     const active = new Map<HTMLElement, Animation>();
     const seen = new WeakSet<HTMLElement>();
@@ -65,7 +70,7 @@ export function MotionProvider() {
         return;
       }
 
-      const animation = animateReveal(element, pending.has(element));
+      const animation = animateReveal(element, pending.has(element), compact.matches);
       pending.delete(element);
       observer.unobserve(element);
       active.set(element, animation);
@@ -154,10 +159,13 @@ export function MotionProvider() {
   }, []);
 
   useEffect(() => {
+    if (typeof Element.prototype.animate !== "function" || typeof KeyframeEffect !== "function") return;
+
     const pointerMotion = window.matchMedia(
       "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     let surface: HTMLElement | null = null;
+    let tilt: Animation | null = null;
     let frame = 0;
     let x = 0;
     let y = 0;
@@ -165,8 +173,8 @@ export function MotionProvider() {
     const resetTilt = () => {
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
-      surface?.style.removeProperty("--tilt-x");
-      surface?.style.removeProperty("--tilt-y");
+      tilt?.cancel();
+      tilt = null;
       surface = null;
     };
 
@@ -177,8 +185,17 @@ export function MotionProvider() {
       if (!bounds.width || !bounds.height) return;
       const horizontal = Math.min(1, Math.max(-1, (x - bounds.left) / bounds.width * 2 - 1));
       const vertical = Math.min(1, Math.max(-1, (y - bounds.top) / bounds.height * 2 - 1));
-      surface.style.setProperty("--tilt-x", `${(-vertical * 4).toFixed(2)}deg`);
-      surface.style.setProperty("--tilt-y", `${(horizontal * 5).toFixed(2)}deg`);
+      // WAAPI keeps the pointer state out of the server-rendered style attribute.
+      const angles = {
+        "--tilt-x": `${(-vertical * 4).toFixed(2)}deg`,
+        "--tilt-y": `${(horizontal * 5).toFixed(2)}deg`,
+      };
+      const keyframes = [angles, angles];
+      if (tilt?.effect instanceof KeyframeEffect) {
+        tilt.effect.setKeyframes(keyframes);
+      } else {
+        tilt = surface.animate(keyframes, { duration: 1, fill: "forwards" });
+      }
     };
 
     const onMove = (event: PointerEvent) => {

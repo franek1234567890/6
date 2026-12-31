@@ -8,7 +8,7 @@ import {
   site,
 } from "../lib/site";
 import { setScrollLocked } from "../lib/scroll";
-import { cn } from "../lib/utils";
+import { cn, revealDelay } from "../lib/utils";
 import {
   ArrowUpRightIcon,
   InstagramIcon,
@@ -50,12 +50,20 @@ export function SiteHeader() {
   // Chowanie nagłówka przy przewijaniu w dół, powrót przy ruchu w górę.
   useEffect(() => {
     let lastY = window.scrollY;
-    let ticking = false;
+    let frame = 0;
+    const sections = navLinks.flatMap(({ href }) => {
+      const element = document.getElementById(href.slice(1));
+      return element ? [{ href, element }] : [];
+    }).reverse();
 
     const update = () => {
-      ticking = false;
+      frame = 0;
       const y = window.scrollY;
       setScrolled(y > 8);
+
+      const guide = Math.max(96, window.innerHeight * 0.3);
+      const section = sections.find(({ element }) => element.getBoundingClientRect().top <= guide);
+      setActive(section?.href ?? navLinks[0].href);
 
       const delta = y - lastY;
       if (Math.abs(delta) > 6) {
@@ -65,37 +73,17 @@ export function SiteHeader() {
     };
 
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Scroll spy: podświetlenie aktualnej sekcji.
-  useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.querySelector<HTMLElement>(link.href))
-      .filter((section): section is HTMLElement => section !== null);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible?.target.id) setActive(`#${visible.target.id}`);
-      },
-      { rootMargin: "-38% 0px -54% 0px", threshold: [0, 0.1, 0.5, 1] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const openMenu = () => {
@@ -154,7 +142,7 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              aria-current={active === link.href ? "true" : undefined}
+              aria-current={active === link.href ? "location" : undefined}
               className="nav-link"
             >
               {link.label}
@@ -214,12 +202,12 @@ export function SiteHeader() {
           >
             <ul>
               {navLinks.map((link, index) => (
-                <li key={link.href} className="border-b border-line">
+                <li key={link.href} className="menu-item border-b border-line" style={revealDelay(index * 28)}>
                   <a
                     href={link.href}
                     onClick={closeMenu}
-                    aria-current={active === link.href ? "true" : undefined}
-                    className="group flex items-center justify-between gap-4 py-4 text-paper"
+                    aria-current={active === link.href ? "location" : undefined}
+                    className="menu-link hover-row group flex items-center justify-between gap-4 rounded-lg py-4 text-paper"
                   >
                     <span className="flex items-baseline gap-4">
                       <span className="w-10 font-mono text-caption text-dim tabular-nums">
@@ -229,7 +217,7 @@ export function SiteHeader() {
                         {link.label}
                       </span>
                     </span>
-                    <ArrowUpRightIcon className="size-4 shrink-0 text-dim transition-colors duration-200 group-hover:text-paper" />
+                    <ArrowUpRightIcon className="btn-arrow btn-arrow-up size-4 text-dim group-hover:text-paper group-focus-visible:text-paper" />
                   </a>
                 </li>
               ))}

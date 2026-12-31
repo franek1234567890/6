@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@property --tilt-x {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --tilt-y {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────
    FRAMES BY FOTEK — design tokens
    Black cutting room, paper-white type, one violet playhead.
@@ -293,18 +305,25 @@ html.lenis body {
   color: var(--color-ink);
 }
 
-.btn-primary:hover {
-  background: #ffffff;
-}
-
 .btn-outline {
   border-color: var(--color-line);
   color: var(--color-paper);
 }
 
-.btn-outline:hover {
+.btn-outline:focus-visible {
   border-color: var(--color-line-strong);
   background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    background: #fff;
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+  }
 }
 
 .btn-sm {
@@ -315,7 +334,7 @@ html.lenis body {
 
 .btn-arrow {
   flex-shrink: 0;
-  transition: transform 0.22s var(--ease-brand);
+  transition: transform 0.16s var(--ease-brand);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -323,12 +342,12 @@ html.lenis body {
     transform: translateY(1px);
   }
 
-  .btn:focus-visible .btn-arrow {
+  :is(.btn, .link-line, .menu-link, .back-to-top):focus-visible .btn-arrow {
     transform: translate(var(--arrow-x, 3px), var(--arrow-y, 0));
   }
 
   @media (hover: hover) {
-    .btn:hover .btn-arrow {
+    :is(.btn, .link-line, .menu-link, .back-to-top):hover:not(:disabled) .btn-arrow {
       transform: translate(var(--arrow-x, 3px), var(--arrow-y, 0));
     }
   }
@@ -339,18 +358,42 @@ html.lenis body {
   --arrow-y: -2px;
 }
 
+.btn-arrow-top {
+  --arrow-x: 0px;
+  --arrow-y: -2px;
+}
+
+.hover-row {
+  transition: background-color 0.16s var(--ease-brand);
+}
+
+.hover-row:focus-within {
+  background-color: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .hover-row:hover {
+    background-color: var(--color-surface);
+  }
+}
+
 .link-line {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
   padding-bottom: 2px;
-  transition: background-size 0.3s var(--ease-brand);
+  transition: background-size 0.18s var(--ease-brand), color 0.16s var(--ease-brand);
 }
 
-.link-line:hover,
 .link-line:focus-visible {
   background-size: 100% 1px;
+}
+
+@media (hover: hover) {
+  .link-line:hover {
+    background-size: 100% 1px;
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -368,7 +411,8 @@ html.lenis body {
   font-size: var(--text-copy);
   line-height: 1.5;
   transition:
-    border-color 0.18s var(--ease-brand),
+    background-color 0.16s var(--ease-brand),
+    border-color 0.16s var(--ease-brand),
     box-shadow 0.18s var(--ease-brand);
   outline: none;
 }
@@ -388,8 +432,11 @@ select.field option {
   color: var(--color-dim);
 }
 
-.field:hover {
-  border-color: var(--color-line-strong);
+@media (hover: hover) {
+  .field:hover:not(:focus, :disabled, [aria-invalid="true"]) {
+    background-color: var(--color-surface);
+    border-color: var(--color-line-strong);
+  }
 }
 
 .field:focus {
@@ -476,8 +523,8 @@ textarea.field {
   transition: color 0.2s var(--ease-brand);
 }
 
-.nav-link:hover,
-.nav-link[aria-current="true"] {
+.nav-link:focus-visible,
+.nav-link[aria-current="location"] {
   color: var(--color-paper);
 }
 
@@ -494,11 +541,21 @@ textarea.field {
   transition: transform 0.3s var(--ease-brand);
 }
 
-.nav-link:hover::after {
-  transform: scaleX(0.5);
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
 }
 
-.nav-link[aria-current="true"]::after {
+@media (hover: hover) {
+  .nav-link:hover {
+    color: var(--color-paper);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-link[aria-current="location"]::after {
   transform: scaleX(1);
 }
 
@@ -526,12 +583,20 @@ textarea.field {
   .hero-workspace {
     animation: workspace-in 0.52s var(--ease-brand) backwards;
   }
+
+  @media (max-width: 39.99rem) {
+    :is(.hero-rise, .hero-fade, .hero-workspace) {
+      animation-duration: 0.32s;
+      --hero-shift: 6px;
+      --workspace-scale: 1;
+    }
+  }
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0.68;
-    transform: translateY(10px);
+    transform: translateY(var(--hero-shift, 10px));
   }
   to {
     opacity: 1;
@@ -542,7 +607,7 @@ textarea.field {
 @keyframes hero-fade {
   from {
     opacity: 0.45;
-    transform: translateY(8px);
+    transform: translateY(var(--hero-shift, 8px));
   }
   to {
     opacity: 1;
@@ -553,7 +618,7 @@ textarea.field {
 @keyframes workspace-in {
   from {
     opacity: 0.6;
-    transform: translateY(12px) scale(0.99);
+    transform: translateY(var(--hero-shift, 12px)) scale(var(--workspace-scale, 0.99));
   }
 }
 
@@ -586,19 +651,15 @@ textarea.field {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .work-thumbnail {
-    transform: perspective(760px) rotateX(var(--tilt-x, 0deg))
-      rotateY(var(--tilt-y, 0deg)) scale(var(--work-zoom, 1));
-    transition: transform 0.34s var(--ease-brand);
-  }
-
-  .work-card:focus-visible {
-    --work-zoom: 1.04;
-  }
-
   @media (hover: hover) and (pointer: fine) {
+    .work-thumbnail {
+      transform: perspective(760px) translateY(var(--work-offset, 0px))
+        rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.035);
+      transition: transform 0.18s var(--ease-brand);
+    }
+
     .work-card:hover {
-      --work-zoom: 1.08;
+      --work-offset: -2px;
     }
   }
 }
@@ -606,7 +667,7 @@ textarea.field {
 /* ─────────────────────────────────────────────────────────────────────────
    Hero editor — animowany workspace (Premiere-like)
    Stan w HTML = pełna oś czasu (no-JS, prefers-reduced-motion).
-   JS, gdy ruch jest dozwolony, dodaje data-anim="true" i przełącza data-on.
+   Wideo steruje głowicą, czasem i podświetleniem klipów.
    ───────────────────────────────────────────────────────────────────────── */
 .editor-window {
   container-type: inline-size;
@@ -618,10 +679,6 @@ textarea.field {
 
 .editor-project {
   display: none;
-}
-
-.editor-playhead {
-  left: 48.27%;
 }
 
 @container (min-width: 460px) {
@@ -645,8 +702,42 @@ textarea.field {
   background-repeat: repeat-x, repeat-x;
   background-position: left bottom, left bottom;
   background-size:
-    calc(100% / 30) 4px,
-    calc(100% / 6) 7px;
+    calc(100% / 15) 4px,
+    calc(100% / 3) 7px;
+}
+
+.editor-seek {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.editor-seek::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-line-strong);
+}
+
+.editor-seek::-moz-range-track {
+  height: 2px;
+  background: var(--color-line-strong);
+}
+
+.editor-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+.editor-seek::-moz-range-thumb {
+  width: 8px;
+  height: 12px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-accent);
 }
 
 /* Linia pomocnicza między rzędami (rząd 20px + 4px odstępu = 24px). */
@@ -663,8 +754,10 @@ textarea.field {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .editor-window[data-anim="true"] .editor-tile {
-    animation: editor-float 4.8s var(--ease-soft) infinite;
+  @media (hover: hover) and (pointer: fine) {
+    .editor-window[data-anim="true"] .editor-tile {
+      animation: editor-float 4.8s var(--ease-soft) infinite;
+    }
   }
 
   /* Kafelki falują: delikatny unos (2px) i rozjaśnienie w rytmie fali. */
@@ -692,49 +785,6 @@ textarea.field {
     }
     50% {
       transform: scaleY(0.55);
-    }
-  }
-
-  .editor-window[data-anim="true"] .editor-playhead {
-    left: 0;
-  }
-
-  .editor-window[data-anim="true"] [data-at]:not([data-on="true"]) {
-    opacity: 0;
-  }
-
-  .editor-window[data-anim="true"] [data-at][data-on="true"] {
-    animation: editor-pop 0.5s var(--ease-brand) both;
-    transform-origin: left center;
-  }
-
-  .editor-window[data-anim="true"]
-    [data-at][data-kind="line"][data-on="true"] {
-    animation-name: editor-line-pop;
-    transform-origin: left top;
-  }
-
-  /* Kafelki rosną w poziomie od lewej, bez pionowego przesunięcia —
-     dzięki temu animacja wejścia nie nachodzi na sąsiedni rząd. */
-  @keyframes editor-pop {
-    0% {
-      opacity: 0;
-      transform: scaleX(0.84);
-    }
-    100% {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes editor-line-pop {
-    0% {
-      opacity: 0;
-      transform: scaleY(0.05);
-    }
-    100% {
-      opacity: 1;
-      transform: scaleY(1);
     }
   }
 
@@ -778,7 +828,10 @@ textarea.field {
 }
 
 .faq-sign {
-  transition: transform 0.3s var(--ease-brand);
+  transition:
+    transform 0.18s var(--ease-brand),
+    color 0.16s var(--ease-brand),
+    border-color 0.16s var(--ease-brand);
 }
 
 [aria-expanded="true"] .faq-sign {
@@ -806,6 +859,18 @@ textarea.field {
 
 .project-gallery {
   margin-block-start: 5dvh;
+}
+
+@media (max-width: 39.99rem) {
+  .dialog:not(.project-gallery) {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --dialog-scale: 1;
+    --dialog-shift: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -844,7 +909,7 @@ textarea.field {
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(var(--dialog-shift, 10px)) scale(var(--dialog-scale, 0.985));
   }
   to {
     opacity: 1;
@@ -870,8 +935,21 @@ textarea.field {
   background: var(--color-ink);
 }
 
-.menu-dialog[open] {
-  animation: menu-in 0.3s var(--ease-brand);
+@media (prefers-reduced-motion: no-preference) {
+  .menu-dialog[open] {
+    animation: menu-in 0.24s var(--ease-brand);
+  }
+
+  .menu-dialog[open] .menu-item:not(:focus-within) {
+    animation: menu-item-in 0.2s var(--ease-brand) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(4px);
+  }
 }
 
 @keyframes menu-in {
@@ -923,7 +1001,7 @@ textarea.field {
   outline-color: rgba(245, 245, 247, 0.28);
 }
 
-.editor-window[data-paused="true"] :is(.editor-tile, .editor-wave-bar, [data-on="true"]) {
+.editor-window[data-paused="true"] :is(.editor-tile, .editor-wave-bar) {
   animation-play-state: paused;
 }
 

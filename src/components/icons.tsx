@@ -170,11 +170,18 @@ export function InstagramIcon({ className }: IconProps) {
   );
 }
 
-/** Odtwarzanie / pauza w transporcie edytora (dekoracja). */
-export function TransportIcon({ className }: IconProps) {
+export function PauseIcon({ className }: IconProps) {
   return (
     <StrokeIcon className={className}>
-      <path d="M4 3.5v9L8 8 4 3.5ZM8.5 3.5v9L12.5 8l-4-4.5Z" fill="currentColor" stroke="none" />
+      <path d="M6 4v8m4-8v8" />
+    </StrokeIcon>
+  );
+}
+
+export function SkipBackIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M4.5 4v8m7-8-5 4 5 4z" />
     </StrokeIcon>
   );
 }

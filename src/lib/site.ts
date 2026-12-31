@@ -28,20 +28,11 @@ export const site = {
     /** TODO: wpisz pełny adres profilu, np. "https://instagram.com/framesbyfotek". */
     instagramUrl: "",
     location: "Zdalnie — cała Polska",
-    /**
-     * TODO (opcjonalnie): endpoint usługi wysyłkowej (np. Formspree, Resend
-     * przez własny route handler). Gdy pole jest puste, formularz działa
-     * w trybie uczciwego fallbacku: waliduje dane i przygotowuje wiadomość
-     * do skopiowania lub wysłania z klienta poczty.
-     */
-    formEndpoint: "",
   },
 } as const;
 
 export const hasEmail: boolean = site.contact.email.trim().length > 0;
 export const hasInstagram: boolean = site.contact.instagramUrl.trim().length > 0;
-export const hasFormEndpoint: boolean =
-  site.contact.formEndpoint.trim().length > 0;
 
 export const navLinks = [
   { href: "#start", label: "Start" },

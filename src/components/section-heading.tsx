@@ -31,7 +31,7 @@ export function SectionHeading({
 
       <h2
         className="display mt-8 max-w-[18ch] type-section"
-        data-reveal
+        data-reveal="title"
         style={revealDelay(60)}
       >
         {title}
